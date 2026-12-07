@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DIALEK Lampung — Blok Beranda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="./dialek-shared.css" />
+  <script src="./dialek-shared-data.js"></script>
+</head>
+<body class="bg-tapis-ivory text-tapis-ink antialiased selection:bg-tapis-gold selection:text-tapis-navy">
+
+  <div class="bg-tapis-deep text-slate-200 text-xs border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-tapis-gold" aria-hidden="true"></span>
+        <span class="font-medium tracking-wide text-slate-200">Kanwil DJPb Provinsi Lampung — Kementerian Keuangan RI</span>
+      </div>
+      <div class="flex items-center gap-2 sm:gap-4">
+        <div class="flex items-center bg-tapis-navy/90 rounded-lg border border-slate-700 p-0.5" role="group" aria-label="Pengatur Ukuran Teks">
+          <button type="button" onclick="setFontScale(14)" id="btn-font-sm" class="px-2 py-1 rounded text-xs font-semibold hover:bg-slate-700 text-slate-300 transition min-h-[32px] min-w-[32px]">A-</button>
+          <button type="button" onclick="setFontScale(16)" id="btn-font-md" class="px-2 py-1 rounded text-xs font-bold bg-tapis-blue text-white transition min-h-[32px] min-w-[32px]">A</button>
+          <button type="button" onclick="setFontScale(18)" id="btn-font-lg" class="px-2 py-1 rounded text-xs font-semibold hover:bg-slate-700 text-slate-300 transition min-h-[32px] min-w-[32px]">A+</button>
+        </div>
+        <button type="button" onclick="toggleHighContrast()" id="btn-contrast" aria-pressed="false" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-700 bg-tapis-navy/90 hover:bg-slate-800 text-slate-200 font-medium transition min-h-[32px]">
+          <i data-lucide="contrast" class="w-3.5 h-3.5 text-tapis-gold" aria-hidden="true"></i>
+          <span>Kontras Tinggi</span>
+        </button>
+        <a href="https://hai.kemenkeu.go.id" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1 text-tapis-gold hover:underline font-semibold py-1">
+          <span>HAI Kemenkeu</span>
+          <i data-lucide="external-link" class="w-3 h-3" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <header class="sticky top-0 z-40 bg-tapis-navy text-white shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-[72px] gap-3">
+        <a href="#blok-beranda-hero" class="flex items-center gap-3 text-left group touch-target rounded-xl pr-2">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-tapis-gold via-amber-500 to-tapis-maroon p-0.5 shadow-md shrink-0 group-hover:scale-105 transition-transform">
+            <div class="w-full h-full bg-tapis-navy rounded-[10px] flex items-center justify-center">
+              <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M4 24L9 13L14 19L18 9L22 19L27 13L32 24H4Z" fill="#C88A1E" stroke="#FDE68A" stroke-width="1.2" stroke-linejoin="round"/>
+                <path d="M6 27H30L28 30H8L6 27Z" fill="#7E1D26" stroke="#C88A1E" stroke-width="1"/>
+                <circle cx="18" cy="18" r="2" fill="#FFFFFF"/>
+              </svg>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-white">DIALEK</span>
+              <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded-full bg-tapis-gold/20 text-tapis-gold border border-tapis-gold/40">LAMPUNG</span>
+            </div>
+            <p class="text-[11px] text-slate-300 hidden sm:block leading-tight">Bidang PAPK • Kanwil DJPb Lampung</p>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi Utama Portal DIALEK" class="hidden lg:flex items-center gap-1">
+          <button type="button" data-nav="beranda" onclick="navigateTo('beranda')" class="nav-btn px-3.5 py-2.5 rounded-xl text-sm font-bold bg-tapis-gold text-tapis-navy shadow-sm transition touch-target">Beranda</button>
+          <button type="button" data-nav="regulasi" onclick="navigateTo('regulasi')" class="nav-btn px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-white/10 transition touch-target">Regulasi &amp; Standar</button>
+          <button type="button" data-nav="panduan" onclick="navigateTo('panduan')" class="nav-btn px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-white/10 transition touch-target">Panduan &amp; Edukasi</button>
+          <button type="button" data-nav="publikasi" onclick="navigateTo('publikasi')" class="nav-btn px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-white/10 transition touch-target">Publikasi &amp; Kajian</button>
+          <button type="button" data-nav="konsultasi" onclick="navigateTo('konsultasi')" class="nav-btn px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-white/10 transition touch-target">Konsultasi &amp; FAQ</button>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="openCommandSearch()" class="touch-target inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600/80 text-slate-200 text-sm transition">
+            <i data-lucide="search" class="w-4 h-4 text-tapis-gold" aria-hidden="true"></i>
+            <span class="hidden sm:inline text-slate-300">Cari dokumen...</span>
+            <kbd class="hidden md:inline-block font-mono text-[11px] px-1.5 py-0.5 rounded bg-tapis-deep text-slate-300 border border-slate-600">Ctrl+K</kbd>
+          </button>
+          <button type="button" onclick="toggleMobileMenu()" id="btn-mobile-menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="lg:hidden touch-target inline-flex items-center justify-center p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-700" aria-label="Buka menu navigasi">
+            <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="w-full h-2.5 overflow-hidden bg-tapis-maroon" aria-hidden="true">
+      <svg class="w-full h-full" preserveAspectRatio="none">
+        <defs>
+          <pattern id="tapis-pucuk-rebung" width="24" height="10" patternUnits="userSpaceOnUse">
+            <rect width="24" height="10" fill="#7E1D26" />
+            <polygon points="0,10 12,0 24,10" fill="#C88A1E" />
+            <polygon points="5,10 12,3.5 19,10" fill="#0F2342" />
+            <circle cx="12" cy="8" r="1.3" fill="#FDE68A" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#tapis-pucuk-rebung)" />
+      </svg>
+    </div>
+
+    <div id="mobile-nav-drawer" class="hidden lg:hidden bg-tapis-navy border-b border-slate-700 px-4 pt-3 pb-5 space-y-1.5 shadow-xl">
+      <button type="button" onclick="navigateTo('beranda'); toggleMobileMenu(false)" class="w-full text-left px-4 py-3 rounded-xl font-semibold text-sm flex items-center gap-3 touch-target text-slate-200 hover:bg-white/10">1. Beranda &amp; Informasi Terbaru</button>
+      <button type="button" onclick="navigateTo('regulasi'); toggleMobileMenu(false)" class="w-full text-left px-4 py-3 rounded-xl font-semibold text-sm flex items-center gap-3 touch-target text-slate-200 hover:bg-white/10">2. Regulasi &amp; Standar</button>
+      <button type="button" onclick="navigateTo('panduan'); toggleMobileMenu(false)" class="w-full text-left px-4 py-3 rounded-xl font-semibold text-sm flex items-center gap-3 touch-target text-slate-200 hover:bg-white/10">3. Panduan &amp; Edukasi</button>
+      <button type="button" onclick="navigateTo('publikasi'); toggleMobileMenu(false)" class="w-full text-left px-4 py-3 rounded-xl font-semibold text-sm flex items-center gap-3 touch-target text-slate-200 hover:bg-white/10">4. Publikasi &amp; Kajian</button>
+      <button type="button" onclick="navigateTo('konsultasi'); toggleMobileMenu(false)" class="w-full text-left px-4 py-3 rounded-xl font-semibold text-sm flex items-center gap-3 touch-target text-slate-200 hover:bg-white/10">5. Konsultasi &amp; FAQ</button>
+    </div>
+  </header>
+
+  <main id="blok-beranda-hero">
+    <div class="relative bg-tapis-navy text-white overflow-hidden pb-20 pt-10 sm:pt-14">
+      <div class="absolute inset-0 opacity-[0.045] pointer-events-none" aria-hidden="true">
+        <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="tapis-hero-watermark" width="80" height="80" patternUnits="userSpaceOnUse">
+              <path d="M40 0 L80 40 L40 80 L0 40 Z" fill="none" stroke="#C88A1E" stroke-width="2" />
+              <path d="M40 14 L66 40 L40 66 L14 40 Z" fill="none" stroke="#FFFFFF" stroke-width="1.5" />
+              <polygon points="40,26 54,40 40,54 26,40" fill="#C88A1E" />
+              <line x1="0" y1="0" x2="80" y2="80" stroke="#C88A1E" stroke-width="0.75" />
+              <line x1="80" y1="0" x2="0" y2="80" stroke="#C88A1E" stroke-width="0.75" />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#tapis-hero-watermark)" />
+        </svg>
+      </div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-tapis-gold/40 text-tapis-gold text-xs font-semibold tracking-wide mb-5">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span>PORTAL RESMI BIDANG PAPK KANWIL DJPb PROVINSI LAMPUNG</span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-2xl sm:text-4xl lg:text-[40px] leading-tight text-white mb-4">
+            Dialog Akuntansi, Layanan Edukasi, dan Kebermanfaatan (<span class="text-tapis-gold">DIALEK</span>)
+          </h1>
+
+          <p class="text-slate-200 text-base sm:text-lg leading-relaxed mb-8">
+            Pusat referensi terpadu Standar Akuntansi Pemerintahan (SAP), petunjuk teknis aplikasi SAKTI, hasil telaah laporan keuangan, dan kajian fiskal-regional untuk Satuan Kerja K/L serta Pemerintah Daerah di Provinsi Lampung.
+          </p>
+
+          <form onsubmit="handleHeroSearch(event)" class="flex flex-col sm:flex-row gap-2.5 max-w-2xl" role="search">
+            <div class="relative flex-grow">
+              <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+              <input type="search" id="hero-search-input" placeholder="Cari PSAP 16–19, PTA 03/09/10/36/38, PMK 100/2025, atau Juknis SAKTI..." class="w-full pl-12 pr-4 py-3.5 rounded-xl bg-white text-tapis-ink placeholder-slate-500 font-medium text-sm sm:text-base shadow-lg border-2 border-transparent focus:border-tapis-gold min-h-[50px]" />
+            </div>
+            <button type="submit" class="touch-target px-6 py-3.5 rounded-xl bg-tapis-gold hover:bg-amber-500 text-tapis-navy font-display font-bold text-sm sm:text-base shadow-lg transition flex items-center justify-center gap-2 shrink-0">
+              <span>Cari Materi</span>
+              <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+            </button>
+          </form>
+
+          <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+            <span class="text-slate-300 font-medium">Pencarian Populer:</span>
+            <button type="button" onclick="openCommandSearch('PTA 03')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/15 transition min-h-[34px]">PTA 03 (PSAP 16)</button>
+            <button type="button" onclick="openCommandSearch('PTA 09')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/15 transition min-h-[34px]">PTA 09 (PSAP 17)</button>
+            <button type="button" onclick="openCommandSearch('PTA 36')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/15 transition min-h-[34px]">PTA 36 (PSAP 18 PTNP)</button>
+            <button type="button" onclick="openCommandSearch('PTA 38')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/15 transition min-h-[34px]">PTA 38 (PSAP 19)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-10">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <a href="https://sakti.kemenkeu.go.id" target="_blank" rel="noopener noreferrer" class="bg-white rounded-2xl p-4 shadow-card hover:shadow-card-hover border border-slate-200/80 hover:border-tapis-blue transition flex items-center gap-3.5 group">
+          <div class="w-11 h-11 rounded-xl bg-blue-50 text-tapis-blue flex items-center justify-center shrink-0 group-hover:bg-tapis-blue group-hover:text-white transition"><i data-lucide="globe" class="w-5 h-5"></i></div>
+          <div class="min-w-0 flex-grow">
+            <div class="flex items-center gap-1.5"><span class="font-display font-bold text-sm text-tapis-navy group-hover:text-tapis-blue transition">Aplikasi SAKTI</span><i data-lucide="external-link" class="w-3.5 h-3.5 text-slate-400"></i></div>
+            <p class="text-xs text-tapis-slate truncate">Portal Transaksi &amp; Pelaporan K/L</p>
+          </div>
+        </a>
+        <a href="https://myintress.kemenkeu.go.id/" target="_blank" rel="noopener noreferrer" class="bg-white rounded-2xl p-4 shadow-card hover:shadow-card-hover border border-slate-200/80 hover:border-emerald-700 transition flex items-center gap-3.5 group">
+          <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 group-hover:bg-emerald-700 group-hover:text-white transition"><i data-lucide="activity" class="w-5 h-5"></i></div>
+          <div class="min-w-0 flex-grow">
+            <div class="flex items-center gap-1.5"><span class="font-display font-bold text-sm text-tapis-navy group-hover:text-emerald-700 transition">MyIntress</span><i data-lucide="external-link" class="w-3.5 h-3.5 text-slate-400"></i></div>
+            <p class="text-xs text-tapis-slate truncate">Portal Monitoring &amp; Layanan DJPb</p>
+          </div>
+        </a>
+        <a href="http://s.kemenkeu.go.id/bimasakti" target="_blank" rel="noopener noreferrer" class="bg-white rounded-2xl p-4 shadow-card hover:shadow-card-hover border border-slate-200/80 hover:border-tapis-gold transition flex items-center gap-3.5 group">
+          <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0 group-hover:bg-tapis-gold group-hover:text-tapis-navy transition"><i data-lucide="graduation-cap" class="w-5 h-5"></i></div>
+          <div class="min-w-0 flex-grow">
+            <div class="flex items-center gap-1.5"><span class="font-display font-bold text-sm text-tapis-navy group-hover:text-amber-800 transition">BIMASAKTI</span><i data-lucide="external-link" class="w-3.5 h-3.5 text-slate-400"></i></div>
+            <p class="text-xs text-tapis-slate truncate">Bimbingan Mandiri Aplikasi SAKTI</p>
+          </div>
+        </a>
+        <a href="https://hai.kemenkeu.go.id" target="_blank" rel="noopener noreferrer" class="bg-white rounded-2xl p-4 shadow-card hover:shadow-card-hover border border-slate-200/80 hover:border-tapis-maroon transition flex items-center gap-3.5 group">
+          <div class="w-11 h-11 rounded-xl bg-rose-50 text-tapis-maroon flex items-center justify-center shrink-0 group-hover:bg-tapis-maroon group-hover:text-white transition"><i data-lucide="life-buoy" class="w-5 h-5"></i></div>
+          <div class="min-w-0 flex-grow">
+            <div class="flex items-center gap-1.5"><span class="font-display font-bold text-sm text-tapis-navy group-hover:text-tapis-maroon transition">Tiket HAI DJPb</span><i data-lucide="external-link" class="w-3.5 h-3.5 text-slate-400"></i></div>
+            <p class="text-xs text-tapis-slate truncate">Layanan Bantuan &amp; Reset Password</p>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-8 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
+            <div>
+              <h2 class="font-display font-bold text-xl sm:text-2xl text-tapis-navy flex items-center gap-2.5">
+                <span class="w-1.5 h-6 rounded-full bg-tapis-gold inline-block"></span>
+                Informasi &amp; Regulasi Terbaru
+              </h2>
+              <p class="text-sm text-tapis-slate mt-1">Pembaruan kebijakan akuntansi, Petunjuk Teknis Akuntansi (PTA), hasil telaah LK, dan regulasi terkini.</p>
+            </div>
+            <span id="home-doc-count-badge" class="text-xs font-mono font-semibold text-tapis-blue bg-blue-50 border border-blue-200 px-3 py-1.5 rounded-lg self-start sm:self-auto">13 Dokumen Terverifikasi</span>
+          </div>
+
+          <div class="flex flex-wrap gap-2" role="tablist">
+            <button type="button" onclick="filterHomeUpdates('all')" data-home-filter="all" class="home-filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-tapis-blue text-white shadow-sm transition touch-target">Semua (13)</button>
+            <button type="button" onclick="filterHomeUpdates('Telaah LK')" data-home-filter="Telaah LK" class="home-filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-tapis-slate border border-slate-200 hover:border-tapis-blue transition touch-target">Telaah LK</button>
+            <button type="button" onclick="filterHomeUpdates('Juknis Akuntansi')" data-home-filter="Juknis Akuntansi" class="home-filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-tapis-slate border border-slate-200 hover:border-tapis-blue transition touch-target">Juknis Akuntansi</button>
+            <button type="button" onclick="filterHomeUpdates('Standar Akuntansi')" data-home-filter="Standar Akuntansi" class="home-filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-tapis-slate border border-slate-200 hover:border-tapis-blue transition touch-target">Standar Akuntansi</button>
+            <button type="button" onclick="filterHomeUpdates('PMK & PSAP')" data-home-filter="PMK & PSAP" class="home-filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-tapis-slate border border-slate-200 hover:border-tapis-blue transition touch-target">PMK &amp; PSAP</button>
+          </div>
+
+          <div id="home-updates-list" class="space-y-3.5"></div>
+        </div>
+
+        <aside class="lg:col-span-4 space-y-6">
+          <div class="bg-white rounded-2xl border-2 border-tapis-maroon/25 shadow-card overflow-hidden">
+            <div class="bg-tapis-maroon text-white px-5 py-3.5 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <i data-lucide="megaphone" class="w-4 h-4 text-amber-300"></i>
+                <span class="font-display font-bold text-sm tracking-wide uppercase">Pengumuman Penting</span>
+              </div>
+              <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-white/20 text-white">Tenggat LKKL</span>
+            </div>
+            <div class="p-5 space-y-3.5">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="text-[11px] font-mono font-semibold px-2.5 py-1 rounded-md bg-rose-50 text-tapis-maroon border border-rose-200">S-347/WPB.08/2025</span>
+                <span class="text-[11px] font-mono font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 border border-slate-200">S-95/PB/2025</span>
+              </div>
+              <h3 class="font-display font-bold text-base text-tapis-navy leading-snug">Penyampaian LKKL Audited &amp; Tutup Periode 14 Aplikasi SAKTI</h3>
+              <p class="text-sm text-tapis-slate leading-relaxed">Satker UAPPA-W dan BLU lingkup Kanwil DJPb Provinsi Lampung wajib melakukan tutup permanen Periode 14 pada SAKTI serta menyampaikan LKKL Audited paling lambat <strong>9 Mei</strong> melalui unggah <strong>MonSAKTI</strong> dan email resmi Bidang PAPK.</p>
+              <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <span class="block text-[11px] text-slate-500">Email Pengiriman LKKL:</span>
+                  <span class="font-mono text-xs font-semibold text-tapis-navy truncate block">sughat.papk.psapp@gmail.com</span>
+                </div>
+                <button type="button" onclick="copyText('sughat.papk.psapp@gmail.com', 'Alamat email PAPK berhasil disalin')" class="touch-target px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-xs font-semibold text-tapis-blue shrink-0">Salin</button>
+              </div>
+              <button type="button" onclick="openDocPreview('pengumuman-lkkl-2025')" class="touch-target w-full px-4 py-2.5 rounded-xl bg-tapis-maroon hover:bg-rose-900 text-white font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+                <i data-lucide="file-text" class="w-4 h-4"></i>
+                <span>Pratinjau Edaran &amp; Ketentuan</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-card p-5 space-y-3.5">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-tapis-blue"><i data-lucide="calendar-clock" class="w-4 h-4 text-tapis-gold"></i>Agenda Bimtek Dit. APK</span>
+              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">Online</span>
+            </div>
+            <h3 class="font-display font-bold text-base text-tapis-navy leading-snug">Langkah Strategis Persiapan Rekonsiliasi Tripartit &amp; Penggunaan Aplikasi Nota Kesepakatan Final (NKF)</h3>
+            <p class="text-sm text-tapis-slate leading-relaxed">Bimbingan teknis nasional dari Direktorat Akuntansi dan Pelaporan Keuangan bagi pengelola akuntansi Satker K/L.</p>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <a href="https://s.id/apk_online" target="_blank" rel="noopener noreferrer" class="touch-target px-3 py-2.5 rounded-xl bg-tapis-blue hover:bg-blue-800 text-white font-semibold text-xs text-center flex items-center justify-center gap-1.5 transition"><i data-lucide="video" class="w-3.5 h-3.5"></i><span>Ruang Zoom</span></a>
+              <button type="button" onclick="openDocPreview('agenda-bimtek-nkf')" class="touch-target px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-tapis-navy font-semibold text-xs text-center flex items-center justify-center gap-1.5 transition"><i data-lucide="clipboard-list" class="w-3.5 h-3.5 text-tapis-blue"></i><span>Info &amp; Absensi</span></button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div id="doc-preview-backdrop" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex justify-end" role="dialog" aria-modal="true" aria-labelledby="drawer-doc-title">
+    <div class="bg-white w-full max-w-2xl h-full shadow-2xl flex flex-col animate-slide-right overflow-hidden">
+      <div class="bg-tapis-navy text-white px-6 py-4 flex items-center justify-between border-b border-slate-700 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0"><i data-lucide="file-text" class="w-5 h-5 text-tapis-gold shrink-0"></i><span class="font-display font-bold text-sm uppercase tracking-wider text-tapis-gold truncate">Pratinjau Metadata &amp; Ringkasan Dokumen</span></div>
+        <button type="button" onclick="closeDocPreview()" class="touch-target p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white transition"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="drawer-doc-content" class="p-6 overflow-y-auto flex-grow space-y-6"></div>
+      <div id="drawer-doc-footer" class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 shrink-0"></div>
+    </div>
+  </div>
+
+  <div id="command-search-modal" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-xs p-4 sm:pt-20 flex items-start justify-center" role="dialog" aria-modal="true" aria-labelledby="cmd-search-label">
+    <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-fade-scale">
+      <div class="p-4 border-b border-slate-200 flex items-center gap-3">
+        <i data-lucide="search" class="w-5 h-5 text-tapis-blue shrink-0"></i>
+        <label id="cmd-search-label" for="cmd-search-input" class="sr-only">Pencarian Cepat DIALEK Lampung</label>
+        <input type="search" id="cmd-search-input" oninput="runGlobalSearch(this.value)" placeholder="Ketik PTA 03/09/10/36/38, PSAP 16–19, PMK 100, Juknis SAKTI, RPID, atau FAQ..." class="w-full text-sm sm:text-base font-medium text-tapis-navy placeholder-slate-400 focus:outline-none min-h-[40px]" />
+        <button type="button" onclick="closeCommandSearch()" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-mono font-semibold text-slate-600">ESC</button>
+      </div>
+      <div id="cmd-search-results" class="max-h-[60vh] overflow-y-auto p-3 divide-y divide-slate-100"></div>
+      <div class="px-4 py-2.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
+        <span>Pencarian lintas Regulasi, PTA, Juknis SAKTI, Kajian PAPK, RPID &amp; FAQ</span>
+        <span class="font-mono">DIALEK Search</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" aria-live="polite" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    let homeCategoryFilter = 'all';
+
+    function navigateTo(pillar) {
+      window.parent.postMessage({ type: 'DIAL_NAVIGATE', pillar }, '*');
+    }
+
+    function toggleMobileMenu(forceState = null) {
+      const drawer = document.getElementById('mobile-nav-drawer');
+      const btn = document.getElementById('btn-mobile-menu');
+      const willOpen = forceState !== null ? forceState : drawer.classList.contains('hidden');
+      drawer.classList.toggle('hidden', !willOpen);
+      if (btn) btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    }
+
+    function handleHeroSearch(e) {
+      e.preventDefault();
+      const val = document.getElementById('hero-search-input').value.trim();
+      openCommandSearch(val);
+    }
+
+    function renderHomeUpdates() {
+      const container = document.getElementById('home-updates-list');
+      const filteredIds = HOME_UPDATE_IDS.filter(id => {
+        if (homeCategoryFilter === 'all') return true;
+        return DOCUMENTS_DB[id] && DOCUMENTS_DB[id].category === homeCategoryFilter;
+      });
+
+      const badge = document.getElementById('home-doc-count-badge');
+      if (badge) badge.textContent = `${filteredIds.length} Dokumen Terverifikasi`;
+
+      container.innerHTML = filteredIds.map(id => {
+        const doc = DOCUMENTS_DB[id];
+        if (!doc) return '';
+        return `
+          <article class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-card hover:shadow-card-hover hover:border-tapis-blue/50 transition group">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-tapis-navy">${doc.category}</span>
+                <span class="font-mono text-xs text-tapis-slate">${doc.number}</span>
+              </div>
+              ${getStatusBadgeHtml(doc.status, doc.statusTone)}
+            </div>
+            <h3 class="font-display font-bold text-base sm:text-lg text-tapis-navy group-hover:text-tapis-blue transition leading-snug">${doc.title}</h3>
+            <p class="text-sm text-tapis-slate mt-2 leading-relaxed line-clamp-2">${doc.summary}</p>
+            <div class="mt-4 pt-3.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+              <span class="text-xs text-slate-500">Penerbit: <strong class="font-medium text-slate-700">${doc.issuer}</strong></span>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="openDocPreview('${doc.id}')" class="touch-target px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-tapis-blue text-tapis-blue hover:text-white font-semibold text-xs transition inline-flex items-center gap-1.5">
+                  <i data-lucide="eye" class="w-3.5 h-3.5"></i><span>Pratinjau Dokumen</span>
+                </button>
+                <a href="${doc.driveUrl}" target="_blank" rel="noopener noreferrer" class="touch-target px-3.5 py-2 rounded-xl border border-slate-300 hover:bg-slate-100 text-tapis-navy font-semibold text-xs transition inline-flex items-center gap-1.5">
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i><span>Buka Tautan</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function filterHomeUpdates(category) {
+      homeCategoryFilter = category;
+      document.querySelectorAll('.home-filter-pill').forEach(btn => {
+        const isSelected = btn.getAttribute('data-home-filter') === category;
+        btn.className = isSelected
+          ? 'home-filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-tapis-blue text-white shadow-sm transition touch-target'
+          : 'home-filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-tapis-slate border border-slate-200 hover:border-tapis-blue transition touch-target';
+      });
+      renderHomeUpdates();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      bindCommonModals();
+      renderHomeUpdates();
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

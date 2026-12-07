@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DIALEK Lampung — Blok Regulasi &amp; Standar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="./dialek-shared.css" />
+  <script src="./dialek-shared-data.js"></script>
+</head>
+<body class="bg-tapis-ivory text-tapis-ink antialiased selection:bg-tapis-gold selection:text-tapis-navy">
+
+  <section id="view-regulasi">
+    <div class="bg-white border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="border-l-4 border-tapis-gold pl-4">
+          <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-tapis-navy">
+            Pusat Referensi Regulasi &amp; Standar Akuntansi Pemerintahan
+          </h1>
+          <p class="text-sm sm:text-base text-tapis-slate mt-1.5 max-w-3xl">
+            Direktori terstruktur Standar Akuntansi Pemerintahan (SAP), Petunjuk Teknis Akuntansi (PTA), Peraturan Perbendaharaan (PMK, Perdirjen, Kepdirjen), serta Buku Himpunan Kebijakan HKPD.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2 mt-6" role="tablist">
+          <button type="button" onclick="switchSubTab('sap')" data-subtab-btn="regulasi-sap" class="subtab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-tapis-navy text-white shadow-sm transition touch-target flex items-center gap-2">
+            <i data-lucide="landmark" class="w-4 h-4"></i> Standar Akuntansi (SAP) &amp; PTA
+          </button>
+          <button type="button" onclick="switchSubTab('peraturan')" data-subtab-btn="regulasi-peraturan" class="subtab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-tapis-slate hover:bg-slate-200 transition touch-target flex items-center gap-2">
+            <i data-lucide="file-check-2" class="w-4 h-4"></i> Peraturan Perbendaharaan
+          </button>
+          <button type="button" onclick="switchSubTab('buku')" data-subtab-btn="regulasi-buku" class="subtab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-tapis-slate hover:bg-slate-200 transition touch-target flex items-center gap-2">
+            <i data-lucide="book-marked" class="w-4 h-4"></i> Buku &amp; Kompilasi HKPD
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div id="subtab-regulasi-sap" class="subtab-panel space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="relative flex-grow max-w-md">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input type="search" id="search-sap-input" oninput="renderSapList()" placeholder="Filter PTA 03, PTA 09, PTA 10, PTA 36, PTA 38, PSAP 16–19, atau Juknis 35..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-tapis-blue min-h-[44px]" />
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="filterSapCategory('all')" data-sap-cat="all" class="sap-cat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-tapis-blue text-white">Semua</button>
+            <button type="button" onclick="filterSapCategory('Standar Akuntansi')" data-sap-cat="Standar Akuntansi" class="sap-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-tapis-slate hover:bg-slate-200">Standar Akuntansi</button>
+            <button type="button" onclick="filterSapCategory('Juknis Akuntansi')" data-sap-cat="Juknis Akuntansi" class="sap-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-tapis-slate hover:bg-slate-200">Juknis Akuntansi</button>
+          </div>
+        </div>
+        <div id="sap-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </div>
+
+      <div id="subtab-regulasi-peraturan" class="subtab-panel hidden space-y-6">
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="filterPeraturan('all')" data-peraturan-filter="all" class="peraturan-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-tapis-blue text-white touch-target">Semua Jenis</button>
+          <button type="button" onclick="filterPeraturan('PMK')" data-peraturan-filter="PMK" class="peraturan-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-tapis-slate border border-slate-200 touch-target">Peraturan Menteri Keuangan</button>
+          <button type="button" onclick="filterPeraturan('Perdirjen')" data-peraturan-filter="Perdirjen" class="peraturan-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-tapis-slate border border-slate-200 touch-target">Perdirjen Perbendaharaan (PER-PB)</button>
+          <button type="button" onclick="filterPeraturan('Kepdirjen')" data-peraturan-filter="Kepdirjen" class="peraturan-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-tapis-slate border border-slate-200 touch-target">Kepdirjen Perbendaharaan</button>
+          <button type="button" onclick="filterPeraturan('Lainnya')" data-peraturan-filter="Lainnya" class="peraturan-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-tapis-slate border border-slate-200 touch-target">SE &amp; Peraturan Lainnya</button>
+        </div>
+        <div id="peraturan-list-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+      </div>
+
+      <div id="subtab-regulasi-buku" class="subtab-panel hidden space-y-6">
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-card">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-5 mb-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-tapis-gold">Kompilasi Terbitan DJPK</span>
+              <h2 class="font-display font-bold text-xl text-tapis-navy mt-1">Buku Himpunan Peraturan &amp; Kebijakan Pelaksanaan HKPD</h2>
+              <p class="text-sm text-tapis-slate mt-1">Himpunan regulasi Hubungan Keuangan antara Pemerintah Pusat dan Pemerintahan Daerah per triwulan (2024–2025).</p>
+            </div>
+            <span class="font-mono text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 self-start">6 Edisi Triwulanan</span>
+          </div>
+          <div id="buku-hkpd-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="doc-preview-backdrop" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex justify-end" role="dialog" aria-modal="true" aria-labelledby="drawer-doc-title">
+    <div class="bg-white w-full max-w-2xl h-full shadow-2xl flex flex-col animate-slide-right overflow-hidden">
+      <div class="bg-tapis-navy text-white px-6 py-4 flex items-center justify-between border-b border-slate-700 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0"><i data-lucide="file-text" class="w-5 h-5 text-tapis-gold shrink-0"></i><span class="font-display font-bold text-sm uppercase tracking-wider text-tapis-gold truncate">Pratinjau Metadata &amp; Ringkasan Dokumen</span></div>
+        <button type="button" onclick="closeDocPreview()" class="touch-target p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white transition"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="drawer-doc-content" class="p-6 overflow-y-auto flex-grow space-y-6"></div>
+      <div id="drawer-doc-footer" class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 shrink-0"></div>
+    </div>
+  </div>
+
+  <div id="toast-container" aria-live="polite" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    let sapCategoryFilter = 'all';
+    let peraturanTypeFilter = 'all';
+
+    function switchSubTab(subtab) {
+      document.querySelectorAll('.subtab-panel').forEach(p => p.classList.add('hidden'));
+      const active = document.getElementById(`subtab-regulasi-${subtab}`);
+      if (active) active.classList.remove('hidden');
+
+      document.querySelectorAll('.subtab-btn').forEach(btn => {
+        const match = btn.getAttribute('data-subtab-btn') === `regulasi-${subtab}`;
+        btn.className = match
+          ? 'subtab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-tapis-navy text-white shadow-sm transition touch-target flex items-center gap-2'
+          : 'subtab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-tapis-slate hover:bg-slate-200 transition touch-target flex items-center gap-2';
+      });
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function filterSapCategory(category) {
+      sapCategoryFilter = category;
+      document.querySelectorAll('.sap-cat-btn').forEach(btn => {
+        const isActive = btn.getAttribute('data-sap-cat') === category;
+        btn.className = isActive
+          ? 'sap-cat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-tapis-blue text-white'
+          : 'sap-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-tapis-slate hover:bg-slate-200';
+      });
+      renderSapList();
+    }
+
+    function renderSapList() {
+      const query = (document.getElementById('search-sap-input')?.value || '').toLowerCase().trim();
+      const filtered = SAP_REPOSITORY_IDS.map(id => DOCUMENTS_DB[id]).filter(doc => {
+        if (!doc) return false;
+        const matchesCat = sapCategoryFilter === 'all' || doc.category === sapCategoryFilter;
+        const matchesQuery = !query || doc.title.toLowerCase().includes(query) || doc.number.toLowerCase().includes(query) || doc.category.toLowerCase().includes(query) || doc.summary.toLowerCase().includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      const grid = document.getElementById('sap-cards-grid');
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center border border-slate-200 text-tapis-slate">Tidak ditemukan standar akuntansi atau PTA untuk kata kunci "<strong>${query}</strong>".</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(doc => `
+        <article class="bg-white rounded-2xl p-6 border border-slate-200 shadow-card hover:shadow-card-hover transition flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-blue-50 text-tapis-blue">${doc.number}</span>
+                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-md bg-slate-100 text-tapis-navy">${doc.category}</span>
+              </div>
+              ${getStatusBadgeHtml(doc.status, doc.statusTone)}
+            </div>
+            <h3 class="font-display font-bold text-lg text-tapis-navy leading-snug">${doc.title}</h3>
+            <p class="text-sm text-tapis-slate mt-2 leading-relaxed">${doc.summary}</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs text-slate-500">${doc.issuer}</span>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="openDocPreview('${doc.id}')" class="touch-target px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-tapis-blue text-tapis-blue hover:text-white font-semibold text-xs transition inline-flex items-center gap-1.5"><i data-lucide="eye" class="w-3.5 h-3.5"></i> Pratinjau</button>
+              <a href="${doc.driveUrl}" target="_blank" rel="noopener noreferrer" class="touch-target px-3.5 py-2 rounded-xl bg-tapis-navy hover:bg-tapis-blue text-white font-semibold text-xs transition inline-flex items-center gap-1.5"><i data-lucide="external-link" class="w-3.5 h-3.5"></i> Unduh / Buka</a>
+            </div>
+          </div>
+        </article>
+      `).join('');
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function filterPeraturan(type) {
+      peraturanTypeFilter = type;
+      document.querySelectorAll('.peraturan-filter-btn').forEach(btn => {
+        const active = btn.getAttribute('data-peraturan-filter') === type;
+        btn.className = active
+          ? 'peraturan-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-tapis-blue text-white touch-target'
+          : 'peraturan-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-tapis-slate border border-slate-200 touch-target';
+      });
+      renderPeraturanList();
+    }
+
+    function renderPeraturanList() {
+      const grid = document.getElementById('peraturan-list-grid');
+      const filtered = PERATURAN_ITEMS.filter(item => peraturanTypeFilter === 'all' || item.type === peraturanTypeFilter);
+      grid.innerHTML = filtered.map(item => `
+        <article class="bg-white rounded-2xl p-6 border border-slate-200 shadow-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-tapis-navy">${item.code}</span>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">${item.status}</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-tapis-navy">${item.title}</h3>
+            <p class="text-sm text-tapis-slate mt-2 leading-relaxed">${item.desc}</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-end gap-2">
+            <button type="button" onclick="openDocPreview('${item.docId}')" class="touch-target px-4 py-2 rounded-xl bg-blue-50 hover:bg-tapis-blue text-tapis-blue hover:text-white font-semibold text-xs transition inline-flex items-center gap-1.5"><i data-lucide="eye" class="w-3.5 h-3.5"></i> Pratinjau Dokumen</button>
+            <a href="${item.driveUrl}" target="_blank" rel="noopener noreferrer" class="touch-target px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-100 text-tapis-navy font-semibold text-xs transition inline-flex items-center gap-1.5"><i data-lucide="folder-open" class="w-3.5 h-3.5"></i> Buka Folder Drive</a>
+          </div>
+        </article>
+      `).join('');
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function renderBukuHkpd() {
+      const grid = document.getElementById('buku-hkpd-grid');
+      grid.innerHTML = BUKU_HKPD_ITEMS.map(book => `
+        <article class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 flex flex-col justify-between hover:border-tapis-gold transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-tapis-navy text-tapis-gold">${book.year}</span>
+              <span class="text-xs text-slate-500 font-medium">${book.publisher}</span>
+            </div>
+            <h3 class="font-display font-bold text-base text-tapis-navy">Buku Himpunan Peraturan HKPD — ${book.quarter}</h3>
+            <p class="text-xs sm:text-sm text-tapis-slate mt-2 leading-relaxed">${book.desc}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-200/80 flex items-center justify-between">
+            <span class="text-xs font-mono text-slate-500">Format: PDF</span>
+            <a href="${book.driveUrl}" target="_blank" rel="noopener noreferrer" class="touch-target px-3.5 py-2 rounded-xl bg-tapis-blue hover:bg-blue-800 text-white font-semibold text-xs inline-flex items-center gap-1.5 transition"><i data-lucide="download" class="w-3.5 h-3.5"></i> Unduh Buku</a>
+          </div>
+        </article>
+      `).join('');
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      bindCommonModals();
+      renderSapList();
+      renderPeraturanList();
+      renderBukuHkpd();
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

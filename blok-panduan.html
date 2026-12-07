@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DIALEK Lampung — Blok Panduan &amp; Edukasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="./dialek-shared.css" />
+  <script src="./dialek-shared-data.js"></script>
+</head>
+<body class="bg-tapis-ivory text-tapis-ink antialiased selection:bg-tapis-gold selection:text-tapis-navy">
+
+  <section id="view-panduan">
+    <div class="bg-white border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="border-l-4 border-tapis-gold pl-4">
+          <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-tapis-navy">
+            Pusat Panduan Teknis SAKTI, Akademi Bimtek &amp; Simulasi Akuntansi
+          </h1>
+          <p class="text-sm sm:text-base text-tapis-slate mt-1.5 max-w-3xl">
+            Panduan operasional modul aplikasi SAKTI, pustaka terpadu materi Bimtek &amp; Sosialisasi LKKL, Kamus BAS interaktif, serta Checklist Tutup Buku.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2 mt-6" role="tablist">
+          <button type="button" onclick="switchPanduanSubTab('juknis')" data-subtab-btn="panduan-juknis" class="subtab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-tapis-navy text-white shadow-sm transition touch-target flex items-center gap-2">
+            <i data-lucide="sliders" class="w-4 h-4"></i> Juknis Modul SAKTI
+          </button>
+          <button type="button" onclick="switchPanduanSubTab('akademi')" data-subtab-btn="panduan-akademi" class="subtab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-tapis-slate hover:bg-slate-200 transition touch-target flex items-center gap-2">
+            <i data-lucide="presentation" class="w-4 h-4"></i> Akademi Bimtek &amp; Sosialisasi
+          </button>
+          <button type="button" onclick="switchPanduanSubTab('kamus')" data-subtab-btn="panduan-kamus" class="subtab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-tapis-slate hover:bg-slate-200 transition touch-target flex items-center gap-2">
+            <i data-lucide="calculator" class="w-4 h-4"></i> Kamus BAS &amp; Simulasi Jurnal
+          </button>
+          <button type="button" onclick="switchPanduanSubTab('checklist')" data-subtab-btn="panduan-checklist" class="subtab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-tapis-slate hover:bg-slate-200 transition touch-target flex items-center gap-2">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i> Checklist Tutup Buku SAKTI
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div id="subtab-panduan-juknis" class="subtab-panel">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <aside class="lg:col-span-3 bg-white rounded-2xl p-5 border border-slate-200 shadow-card space-y-5">
+            <div>
+              <h2 class="font-display font-bold text-sm uppercase tracking-wider text-tapis-navy mb-3">Filter Modul SAKTI</h2>
+              <div class="space-y-1.5">
+                <button type="button" onclick="filterSaktiModules('all')" data-sakti-filter="all" class="sakti-filter-btn w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-tapis-blue text-white touch-target flex items-center justify-between"><span>Semua Modul</span><span class="font-mono text-xs bg-white/20 px-2 py-0.5 rounded">4</span></button>
+                <button type="button" onclick="filterSaktiModules('GLP')" data-sakti-filter="GLP" class="sakti-filter-btn w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-tapis-slate hover:bg-slate-100 touch-target">Modul GLP</button>
+                <button type="button" onclick="filterSaktiModules('Persediaan')" data-sakti-filter="Persediaan" class="sakti-filter-btn w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-tapis-slate hover:bg-slate-100 touch-target">Modul Persediaan</button>
+                <button type="button" onclick="filterSaktiModules('Aset Tetap')" data-sakti-filter="Aset Tetap" class="sakti-filter-btn w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-tapis-slate hover:bg-slate-100 touch-target">Modul Aset Tetap</button>
+                <button type="button" onclick="filterSaktiModules('Piutang')" data-sakti-filter="Piutang" class="sakti-filter-btn w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-tapis-slate hover:bg-slate-100 touch-target">Modul Piutang</button>
+              </div>
+            </div>
+          </aside>
+          <div id="sakti-modules-grid" class="lg:col-span-9 space-y-5"></div>
+        </div>
+      </div>
+
+      <div id="subtab-panduan-akademi" class="subtab-panel hidden space-y-6">
+        <div class="bg-gradient-to-r from-tapis-navy via-slate-900 to-tapis-blue text-white rounded-2xl p-6 shadow-card flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-tapis-gold"><i data-lucide="play-circle" class="w-4 h-4"></i> Kanal Pembelajaran Video Terintegrasi</span>
+            <h2 class="font-display font-bold text-xl sm:text-2xl">Playlist Bimbingan Teknis Akuntansi Direktorat APK</h2>
+            <p class="text-sm text-slate-200 leading-relaxed">Akses rekaman lengkap Bimbingan Teknis Akuntansi Pemerintah Pusat, pendampingan penyusunan LKKL, dan tutorial aplikasi pendukung langsung dari kanal resmi Direktorat APK &amp; Kanwil DJPb Lampung.</p>
+          </div>
+          <a href="https://www.youtube.com/@DirektoratAPKKemenkeuRI/playlists" target="_blank" rel="noopener noreferrer" class="touch-target px-5 py-3 rounded-xl bg-tapis-gold hover:bg-amber-500 text-tapis-navy font-bold text-sm shrink-0 inline-flex items-center gap-2 shadow-lg transition"><i data-lucide="youtube" class="w-5 h-5"></i><span>Buka Playlist YouTube Direktorat APK DJPb</span></a>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="filterAkademi('all')" data-akademi-filter="all" class="akademi-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-tapis-blue text-white touch-target">Semua Materi (21)</button>
+          <button type="button" onclick="filterAkademi('Penyusunan & Telaah LKKL')" data-akademi-filter="Penyusunan & Telaah LKKL" class="akademi-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-tapis-slate border border-slate-200 touch-target">Penyusunan &amp; Telaah LKKL</button>
+          <button type="button" onclick="filterAkademi('Operasional SAKTI & RPATA')" data-akademi-filter="Operasional SAKTI & RPATA" class="akademi-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-tapis-slate border border-slate-200 touch-target">Operasional SAKTI &amp; RPATA</button>
+          <button type="button" onclick="filterAkademi('Tindak Lanjut BPK & MonSAKTI')" data-akademi-filter="Tindak Lanjut BPK & MonSAKTI" class="akademi-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-tapis-slate border border-slate-200 touch-target">Tindak Lanjut BPK &amp; MonSAKTI</button>
+        </div>
+
+        <div id="akademi-list-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+
+      <div id="subtab-panduan-kamus" class="subtab-panel hidden space-y-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-6 bg-white rounded-2xl p-6 border border-slate-200 shadow-card space-y-5">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-tapis-gold">Simulasi Praktis Operator Satker</span>
+              <h2 class="font-display font-bold text-xl text-tapis-navy mt-1">Generator &amp; Simulasi Jurnal Koreksi Akrual</h2>
+              <p class="text-sm text-tapis-slate mt-1">Pilih kasus transaksi untuk melihat ilustrasi jurnal akrual sesuai SAP dan menyalinnya ke kertas kerja.</p>
+            </div>
+            <div>
+              <label for="journal-case-select" class="block text-xs font-bold uppercase tracking-wider text-tapis-navy mb-2">Pilih Kasus Transaksi / Permasalahan LK:</label>
+              <select id="journal-case-select" onchange="renderJournalSimulation()" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 font-medium text-sm text-tapis-navy focus:border-tapis-blue min-h-[46px]">
+                <option value="ekstrakomtabel">1. Penyelesaian Beban Aset Ekstrakomtabel di Neraca (Salah Akun 53xxxx ke 52xxxx)</option>
+                <option value="resiprokal">2. Eliminasi Transaksi Resiprokal Antar Entitas Pemerintah Pusat (Juknis 19 Rev. 3)</option>
+                <option value="penyisihan-piutang">3. Penyisihan Piutang Tidak Tertagih PNBP Akhir Periode (Modul Piutang)</option>
+                <option value="persediaan-usang">4. Reklasifikasi Persediaan Rusak / Usang pada Tutup Periode (Modul Persediaan)</option>
+              </select>
+            </div>
+            <div id="journal-simulation-output" class="bg-tapis-navy text-white rounded-2xl p-5 space-y-4 border border-slate-700"></div>
+          </div>
+
+          <div class="lg:col-span-6 bg-white rounded-2xl p-6 border border-slate-200 shadow-card space-y-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-tapis-blue">Referensi Kode Akun</span>
+              <h2 class="font-display font-bold text-xl text-tapis-navy mt-1">Kamus Cepat Bagan Akun Standar (BAS)</h2>
+              <p class="text-sm text-tapis-slate mt-1">Cari kode segmen akun 6 digit yang sering digunakan dalam telaah laporan keuangan.</p>
+            </div>
+            <div class="relative">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input type="search" id="bas-search-input" oninput="renderBasTable()" placeholder="Ketik kode 52, 53, 595, 13, atau nama akun..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm min-h-[44px]" />
+            </div>
+            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr class="bg-slate-100 text-tapis-navy border-b border-slate-200 text-xs uppercase">
+                    <th class="py-3 px-3.5 font-bold">Kode Akun</th>
+                    <th class="py-3 px-3.5 font-bold">Uraian Segmen BAS</th>
+                    <th class="py-3 px-3.5 font-bold text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="bas-table-body" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="subtab-panduan-checklist" class="subtab-panel hidden">
+        <div class="max-w-4xl mx-auto bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-card space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-5">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-tapis-maroon">Alat Bantu Kepatuhan Periode Pelaporan</span>
+              <h2 class="font-display font-bold text-xl sm:text-2xl text-tapis-navy mt-1">Checklist Urutan Tutup Buku Aplikasi SAKTI &amp; LKKL</h2>
+              <p class="text-sm text-tapis-slate mt-1">Progres tersimpan otomatis di browser Anda untuk memastikan seluruh prasyarat tutup buku terpenuhi secara berurutan.</p>
+            </div>
+            <button type="button" onclick="resetClosingChecklist()" class="touch-target px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-100 text-xs font-semibold text-tapis-slate shrink-0">Reset Checklist</button>
+          </div>
+          <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+            <div class="flex items-center justify-between text-sm font-bold">
+              <span class="text-tapis-navy">Progres Kesiapan Tutup Buku Satker</span>
+              <span id="checklist-progress-text" class="font-mono text-tapis-blue">0 / 6 Tahap (0%)</span>
+            </div>
+            <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="checklist-progressbar">
+              <div id="checklist-progress-fill" class="h-full bg-gradient-to-r from-tapis-blue to-emerald-600 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+          <div id="closing-checklist-items" class="space-y-3"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="toast-container" aria-live="polite" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    let saktiModuleFilter = 'all';
+    let akademiPathFilter = 'all';
+
+    function switchPanduanSubTab(subtab) {
+      document.querySelectorAll('.subtab-panel').forEach(p => p.classList.add('hidden'));
+      const active = document.getElementById(`subtab-panduan-${subtab}`);
+      if (active) active.classList.remove('hidden');
+
+      document.querySelectorAll('.subtab-btn').forEach(btn => {
+        const match = btn.getAttribute('data-subtab-btn') === `panduan-${subtab}`;
+        btn.className = match
+          ? 'subtab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-tapis-navy text-white shadow-sm transition touch-target flex items-center gap-2'
+          : 'subtab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-tapis-slate hover:bg-slate-200 transition touch-target flex items-center gap-2';
+      });
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function renderSaktiModules() {
+      const grid = document.getElementById('sakti-modules-grid');
+      const filtered = SAKTI_MODULES.filter(m => saktiModuleFilter === 'all' || m.module === saktiModuleFilter);
+      grid.innerHTML = filtered.map(mod => `
+        <article class="bg-white rounded-2xl p-6 border border-slate-200 shadow-card space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-mono text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-lg bg-tapis-navy text-tapis-gold">Modul ${mod.module}</span>
+            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-blue-50 text-tapis-blue border border-blue-200">${mod.badge}</span>
+          </div>
+          <div>
+            <h2 class="font-display font-bold text-xl text-tapis-navy">${mod.title}</h2>
+            <p class="text-sm text-tapis-slate mt-1.5 leading-relaxed">${mod.desc}</p>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80">
+            <p class="text-xs font-bold uppercase tracking-wider text-tapis-navy mb-2.5">Ruang Lingkup &amp; Aktivitas Utama:</p>
+            <ul class="space-y-2 text-sm text-tapis-ink">
+              ${mod.scopes.map(s => `<li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i><span>${s}</span></li>`).join('')}
+            </ul>
+          </div>
+          <div class="flex flex-wrap items-center justify-end gap-2.5 pt-1">
+            <a href="${mod.downloadUrl}" target="_blank" rel="noopener noreferrer" class="touch-target px-4 py-2.5 rounded-xl bg-tapis-blue hover:bg-blue-800 text-white font-semibold text-xs sm:text-sm inline-flex items-center gap-2 transition"><i data-lucide="file-down" class="w-4 h-4"></i><span>Unduh Buku Juknis ${mod.module}</span></a>
+          </div>
+        </article>
+      `).join('');
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function filterSaktiModules(mod) {
+      saktiModuleFilter = mod;
+      document.querySelectorAll('.sakti-filter-btn').forEach(btn => {
+        const active = btn.getAttribute('data-sakti-filter') === mod;
+        btn.className = active
+          ? 'sakti-filter-btn w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-tapis-blue text-white touch-target flex items-center justify-between'
+          : 'sakti-filter-btn w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-tapis-slate hover:bg-slate-100 touch-target';
+      });
+      renderSaktiModules();
+    }
+
+    function renderAkademiList() {
+      const grid = document.getElementById('akademi-list-grid');
+      if (!grid) return;
+      const filtered = AKADEMI_ITEMS.filter(item => akademiPathFilter === 'all' || item.path === akademiPathFilter);
+
+      grid.innerHTML = filtered.map(item => {
+        const rawDrives = Array.isArray(item.driveLinks) && item.driveLinks.length > 0
+          ? item.driveLinks
+          : (item.driveUrl && item.driveUrl.trim() ? [{ label: 'Buka Slide', url: item.driveUrl.trim() }] : []);
+        const validDrives = rawDrives.filter(link => link && link.url && link.url.trim());
+        const hasYoutube = Boolean(item.youtubeUrl && item.youtubeUrl.trim());
+
+        const driveButtonsHtml = validDrives.length > 0
+          ? validDrives.map(link => `<a href="${link.url.trim()}" target="_blank" rel="noopener noreferrer" class="touch-target px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-tapis-blue text-tapis-navy hover:text-white font-semibold text-xs inline-flex items-center gap-1 transition"><span>${link.label || 'Buka Slide'}</span><i data-lucide="external-link" class="w-3 h-3"></i></a>`).join('')
+          : `<span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-400 font-semibold text-xs inline-flex items-center gap-1 opacity-60 cursor-not-allowed"><span>Buka Slide</span></span>`;
+
+        return `
+          <article class="bg-white rounded-2xl p-5 border border-slate-200 shadow-card hover:shadow-card-hover transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-amber-50 text-amber-900 border border-amber-200">${item.year}</span>
+                <span class="text-[11px] font-semibold text-tapis-blue bg-blue-50 px-2.5 py-0.5 rounded-full">${item.source}</span>
+              </div>
+              <h3 class="font-display font-bold text-base text-tapis-navy leading-snug">${item.title}</h3>
+              <p class="text-xs sm:text-sm text-tapis-slate mt-2 leading-relaxed">${item.desc}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[11px] font-medium text-slate-500">${item.path}</span>
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${driveButtonsHtml}
+                ${hasYoutube ? `<a href="${item.youtubeUrl.trim()}" target="_blank" rel="noopener noreferrer" class="touch-target px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-tapis-maroon text-tapis-maroon hover:text-white border border-rose-200 font-semibold text-xs inline-flex items-center gap-1 transition"><i data-lucide="play-circle" class="w-3.5 h-3.5"></i><span>Video YT</span></a>` : ''}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function filterAkademi(path) {
+      akademiPathFilter = path;
+      document.querySelectorAll('.akademi-filter-btn').forEach(btn => {
+        const active = btn.getAttribute('data-akademi-filter') === path;
+        btn.className = active
+          ? 'akademi-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-tapis-blue text-white touch-target'
+          : 'akademi-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-tapis-slate border border-slate-200 touch-target';
+      });
+      renderAkademiList();
+    }
+
+    function renderJournalSimulation() {
+      const key = document.getElementById('journal-case-select').value;
+      const data = JOURNAL_CASES[key];
+      const box = document.getElementById('journal-simulation-output');
+      box.innerHTML = `
+        <div class="flex items-start justify-between gap-2 border-b border-slate-700 pb-3">
+          <div>
+            <span class="text-[11px] font-mono text-tapis-gold uppercase">${data.ref}</span>
+            <h3 class="font-display font-bold text-base text-white mt-0.5">${data.title}</h3>
+          </div>
+        </div>
+        <div class="space-y-2.5 font-mono text-xs sm:text-sm">
+          <div class="bg-slate-800/90 p-3 rounded-xl border border-slate-700 flex items-start gap-3">
+            <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold text-xs shrink-0">DEBIT</span>
+            <div><span class="text-tapis-gold font-bold">${data.debitCode}</span><span class="block text-slate-200 text-xs mt-0.5">${data.debitName}</span></div>
+          </div>
+          <div class="bg-slate-800/90 p-3 rounded-xl border border-slate-700 flex items-start gap-3 sm:ml-6">
+            <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold text-xs shrink-0">KREDIT</span>
+            <div><span class="text-tapis-gold font-bold">${data.creditCode}</span><span class="block text-slate-200 text-xs mt-0.5">${data.creditName}</span></div>
+          </div>
+        </div>
+        <p class="text-xs text-slate-300 leading-relaxed bg-slate-800/60 p-3 rounded-xl border border-slate-700/80">${data.note}</p>
+        <button type="button" onclick="copyCurrentJournal()" class="touch-target w-full px-4 py-2.5 rounded-xl bg-tapis-gold hover:bg-amber-500 text-tapis-navy font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2"><i data-lucide="copy" class="w-4 h-4"></i><span>Salin Format Jurnal ke Clipboard</span></button>
+      `;
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function copyCurrentJournal() {
+      const key = document.getElementById('journal-case-select').value;
+      copyText(JOURNAL_CASES[key].copyText, 'Format jurnal akrual berhasil disalin!');
+    }
+
+    function renderBasTable() {
+      const q = (document.getElementById('bas-search-input')?.value || '').toLowerCase().trim();
+      const tbody = document.getElementById('bas-table-body');
+      const filtered = BAS_ACCOUNTS.filter(acc => !q || acc.code.includes(q) || acc.name.toLowerCase().includes(q) || acc.note.toLowerCase().includes(q));
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="3" class="py-6 px-4 text-center text-slate-500">Kode akun tidak ditemukan.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = filtered.map(acc => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-3 px-3.5 font-mono font-bold text-tapis-blue whitespace-nowrap">${acc.code}</td>
+          <td class="py-3 px-3.5"><span class="font-semibold text-tapis-navy block text-xs sm:text-sm">${acc.name}</span><span class="text-xs text-slate-500 block mt-0.5">${acc.note}</span></td>
+          <td class="py-3 px-3.5 text-right"><button type="button" onclick="copyText('${acc.code} - ${acc.name}', 'Kode akun ${acc.code} disalin')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-tapis-blue text-tapis-navy hover:text-white text-xs font-semibold transition min-h-[36px]">Salin</button></td>
+        </tr>
+      `).join('');
+    }
+
+    function getSavedChecklistState() {
+      try {
+        const raw = localStorage.getItem('dialek_lampung_closing_checklist');
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveChecklistState(state) {
+      try {
+        localStorage.setItem('dialek_lampung_closing_checklist', JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function renderClosingChecklist() {
+      const state = getSavedChecklistState();
+      const container = document.getElementById('closing-checklist-items');
+      let completedCount = 0;
+
+      container.innerHTML = CHECKLIST_STEPS.map((step, i) => {
+        const isChecked = !!state[step.id];
+        if (isChecked) completedCount++;
+        return `
+          <label class="flex items-start gap-3.5 p-4 rounded-2xl border ${isChecked ? 'bg-emerald-50/60 border-emerald-300' : 'bg-white border-slate-200 hover:border-tapis-blue'} cursor-pointer transition">
+            <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleChecklistStep('${step.id}')" class="mt-1 w-5 h-5 rounded accent-tapis-blue cursor-pointer shrink-0" />
+            <div class="flex-grow">
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-slate-100 text-tapis-navy">Tahap ${i + 1}</span>
+                <span class="text-xs font-bold text-tapis-blue">${step.module}</span>
+              </div>
+              <span class="font-display font-bold text-sm sm:text-base ${isChecked ? 'line-through text-slate-500' : 'text-tapis-navy'} block">${step.title}</span>
+              <span class="text-xs text-tapis-slate block mt-1">${step.desc}</span>
+            </div>
+          </label>
+        `;
+      }).join('');
+
+      const pct = Math.round((completedCount / CHECKLIST_STEPS.length) * 100);
+      document.getElementById('checklist-progress-text').textContent = `${completedCount} / ${CHECKLIST_STEPS.length} Tahap (${pct}%)`;
+      document.getElementById('checklist-progress-fill').style.width = `${pct}%`;
+      document.getElementById('checklist-progressbar').setAttribute('aria-valuenow', pct);
+    }
+
+    function toggleChecklistStep(stepId) {
+      const state = getSavedChecklistState();
+      state[stepId] = !state[stepId];
+      saveChecklistState(state);
+      renderClosingChecklist();
+    }
+
+    function resetClosingChecklist() {
+      saveChecklistState({});
+      renderClosingChecklist();
+      showToast('Checklist tutup buku berhasil diatur ulang.');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      bindCommonModals();
+      renderSaktiModules();
+      renderAkademiList();
+      renderJournalSimulation();
+      renderBasTable();
+      renderClosingChecklist();
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

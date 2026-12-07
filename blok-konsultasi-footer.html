@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DIALEK Lampung — Blok Konsultasi, FAQ &amp; Footer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="./dialek-shared.css" />
+  <script src="./dialek-shared-data.js"></script>
+</head>
+<body class="bg-tapis-ivory text-tapis-ink antialiased selection:bg-tapis-gold selection:text-tapis-navy flex flex-col min-h-screen">
+
+  <section id="view-konsultasi" class="flex-grow">
+    <div class="bg-white border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="border-l-4 border-emerald-600 pl-4">
+          <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-tapis-navy">
+            Pusat Bantuan Mandiri, FAQ Operasional &amp; Layanan Konsultasi
+          </h1>
+          <p class="text-sm sm:text-base text-tapis-slate mt-1.5 max-w-3xl">
+            Temukan jawaban cepat kendala SAKTI &amp; pelaporan keuangan, buat draf tiket HAI Kemenkeu secara otomatis, dan sampaikan umpan balik layanan kami.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-card space-y-3">
+            <h2 class="font-display font-bold text-xl text-tapis-navy">Pertanyaan yang Sering Diajukan (FAQ)</h2>
+            <div class="relative">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input type="search" id="faq-search-input" oninput="renderFaqAccordion()" placeholder="Cari kata kunci: CaLK, lupa password SAKTI, tutup buku GLP, ekstrakomtabel..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm min-h-[44px]" />
+            </div>
+          </div>
+          <div id="faq-accordion-list" class="space-y-3.5"></div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-6">
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-card space-y-4">
+            <div class="flex items-center gap-2.5">
+              <div class="w-10 h-10 rounded-xl bg-blue-50 text-tapis-blue flex items-center justify-center shrink-0"><i data-lucide="ticket" class="w-5 h-5"></i></div>
+              <div>
+                <h2 class="font-display font-bold text-lg text-tapis-navy">Generator Draf Tiket HAI Kemenkeu</h2>
+                <p class="text-xs text-tapis-slate">Format standar untuk eskalasi ke <span class="font-mono">hai.kemenkeu.go.id</span></p>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="hai-satker" class="block text-xs font-semibold text-tapis-navy mb-1">Kode Satker (6 Digit)</label>
+                  <input type="text" id="hai-satker" maxlength="6" placeholder="Contoh: 527123" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono text-sm min-h-[44px]" />
+                </div>
+                <div>
+                  <label for="hai-modul" class="block text-xs font-semibold text-tapis-navy mb-1">Modul SAKTI Terkait</label>
+                  <select id="hai-modul" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white min-h-[44px]">
+                    <option value="Modul GLP">Modul GLP</option>
+                    <option value="Modul Persediaan">Modul Persediaan</option>
+                    <option value="Modul Aset Tetap">Modul Aset Tetap</option>
+                    <option value="Modul Piutang">Modul Piutang</option>
+                    <option value="Administrasi / Reset Password">Reset Password / User</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="hai-operator" class="block text-xs font-semibold text-tapis-navy mb-1">Nama &amp; NIP Operator</label>
+                <input type="text" id="hai-operator" placeholder="Nama Lengkap / NIP Operator Satker" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm min-h-[44px]" />
+              </div>
+
+              <div>
+                <label for="hai-kendala" class="block text-xs font-semibold text-tapis-navy mb-1">Uraian Singkat Kendala / Kode Error</label>
+                <textarea id="hai-kendala" rows="3" placeholder="Jelaskan kendala teknis atau pesan error yang muncul pada layar SAKTI/MonSAKTI..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
+              </div>
+
+              <button type="button" onclick="generateHaiTicket()" class="touch-target w-full px-4 py-3 rounded-xl bg-tapis-blue hover:bg-blue-800 text-white font-semibold text-sm transition flex items-center justify-center gap-2"><i data-lucide="wand-2" class="w-4 h-4"></i><span>Buat &amp; Salin Draf Tiket HAI</span></button>
+              <div id="hai-ticket-preview" class="hidden bg-slate-900 text-slate-100 rounded-xl p-3.5 font-mono text-xs whitespace-pre-wrap leading-relaxed border border-slate-700"></div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-card space-y-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-tapis-gold">Evaluasi Layanan Publik</span>
+              <h2 class="font-display font-bold text-lg text-tapis-navy mt-0.5">Survei Kepuasan &amp; Kotak Saran DIALEK</h2>
+              <p class="text-xs text-tapis-slate mt-1">Masukan Anda membantu Bidang PAPK Kanwil DJPb Lampung meningkatkan kualitas materi dan asistensi.</p>
+            </div>
+            <div>
+              <span class="block text-xs font-semibold text-tapis-navy mb-1.5">Penilaian Kemudahan Portal:</span>
+              <div class="flex items-center gap-1.5" role="radiogroup">
+                <button type="button" onclick="setSurveyRating(1)" data-star="1" class="star-btn touch-target p-2 rounded-lg border border-slate-200 hover:border-tapis-gold text-slate-400 transition"><i data-lucide="star" class="w-5 h-5"></i></button>
+                <button type="button" onclick="setSurveyRating(2)" data-star="2" class="star-btn touch-target p-2 rounded-lg border border-slate-200 hover:border-tapis-gold text-slate-400 transition"><i data-lucide="star" class="w-5 h-5"></i></button>
+                <button type="button" onclick="setSurveyRating(3)" data-star="3" class="star-btn touch-target p-2 rounded-lg border border-slate-200 hover:border-tapis-gold text-slate-400 transition"><i data-lucide="star" class="w-5 h-5"></i></button>
+                <button type="button" onclick="setSurveyRating(4)" data-star="4" class="star-btn touch-target p-2 rounded-lg border border-slate-200 hover:border-tapis-gold text-slate-400 transition"><i data-lucide="star" class="w-5 h-5"></i></button>
+                <button type="button" onclick="setSurveyRating(5)" data-star="5" class="star-btn touch-target p-2 rounded-lg border border-slate-200 hover:border-tapis-gold text-slate-400 transition"><i data-lucide="star" class="w-5 h-5"></i></button>
+              </div>
+            </div>
+            <div>
+              <label for="feedback-message" class="block text-xs font-semibold text-tapis-navy mb-1">Saran Materi Bimtek / Perbaikan Situs</label>
+              <textarea id="feedback-message" rows="2" placeholder="Tuliskan usulan topik sosialisasi atau saran fitur..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <button type="button" onclick="submitFeedbackForm()" class="touch-target flex-grow px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs sm:text-sm transition">Kirim Umpan Balik</button>
+              <a href="https://forms.gle/BHH4QEeGfeJ1hRh96" target="_blank" rel="noopener noreferrer" class="touch-target px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-tapis-navy font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 transition"><span>Google Form Resmi</span><i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-tapis-navy text-slate-300 mt-12">
+    <div class="w-full h-3 overflow-hidden bg-tapis-maroon" aria-hidden="true">
+      <svg class="w-full h-full" preserveAspectRatio="none">
+        <defs>
+          <pattern id="tapis-footer-pattern" width="24" height="10" patternUnits="userSpaceOnUse">
+            <rect width="24" height="10" fill="#7E1D26" />
+            <polygon points="0,10 12,0 24,10" fill="#C88A1E" />
+            <polygon points="5,10 12,3.5 19,10" fill="#0F2342" />
+            <circle cx="12" cy="8" r="1.3" fill="#FDE68A" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#tapis-footer-pattern)" />
+      </svg>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-slate-800">
+        <div class="lg:col-span-6 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-tapis-gold/20 border border-tapis-gold flex items-center justify-center text-tapis-gold font-display font-extrabold">DL</div>
+            <div>
+              <h2 class="font-display font-bold text-lg text-white">DIALEK Lampung</h2>
+              <p class="text-xs text-tapis-gold font-medium">Bidang PAPK — Kanwil DJPb Provinsi Lampung</p>
+            </div>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed"><strong>Dialog Akuntansi, Layanan Edukasi, dan Kebermanfaatan</strong> merupakan portal resmi diseminasi kebijakan akuntansi pemerintah pusat, pembinaan pelaporan keuangan Satker K/L, dan publikasi kajian fiskal regional.</p>
+          <div class="space-y-2 text-xs sm:text-sm text-slate-300 pt-1">
+            <p class="flex items-start gap-2.5"><i data-lucide="map-pin" class="w-4 h-4 text-tapis-gold shrink-0 mt-0.5"></i><span>Jalan Cut Mutia Nomor 23A, Gulak Galik, Kec. Teluk Betung Utara, Kota Bandar Lampung, Lampung 35214</span></p>
+            <p class="flex items-center gap-2.5"><i data-lucide="mail" class="w-4 h-4 text-tapis-gold shrink-0"></i><span class="font-mono text-slate-200">sughat.papk.psapp@gmail.com</span><button type="button" onclick="copyText('sughat.papk.psapp@gmail.com', 'Email PAPK berhasil disalin')" class="text-xs text-tapis-gold hover:underline font-sans font-semibold ml-1">(Salin)</button></p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-3">
+          <h3 class="font-display font-bold text-sm uppercase tracking-wider text-white">Saluran Resmi</h3>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="https://djpb.kemenkeu.go.id/kanwil/lampung/id/" target="_blank" rel="noopener noreferrer" class="hover:text-tapis-gold transition flex items-center gap-2.5 py-1"><i data-lucide="globe" class="w-4 h-4 text-tapis-gold"></i><span>Website Kanwil DJPb Lampung</span></a></li>
+            <li><a href="https://www.instagram.com/djpblampung/" target="_blank" rel="noopener noreferrer" class="hover:text-tapis-gold transition flex items-center gap-2.5 py-1"><span>Instagram @djpblampung</span></a></li>
+            <li><a href="https://www.youtube.com/@KanwilDJPbProvinsiLampung" target="_blank" rel="noopener noreferrer" class="hover:text-tapis-gold transition flex items-center gap-2.5 py-1"><span>YouTube Kanwil DJPb Lampung</span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <p>© 2026 Bidang Pembinaan Akuntansi dan Pelaporan Keuangan (PAPK) — Kanwil DJPb Provinsi Lampung.</p>
+        <p>Standar Aksesibilitas WCAG 2.1 Level AA • Identitas Wastra Tapis Lampung</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast-container" aria-live="polite" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    let surveyRating = 0;
+
+    function renderFaqAccordion() {
+      const q = (document.getElementById('faq-search-input')?.value || '').toLowerCase().trim();
+      const container = document.getElementById('faq-accordion-list');
+      const filtered = FAQ_ITEMS.filter(item => !q || item.question.toLowerCase().includes(q) || item.answer.toLowerCase().includes(q) || item.tag.toLowerCase().includes(q));
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="bg-white rounded-2xl p-6 border border-slate-200 text-sm text-tapis-slate">Pertanyaan tidak ditemukan. Gunakan formulir <strong>Generator Draf Tiket HAI Kemenkeu</strong> di samping untuk mengajukan pertanyaan ke tim pembina.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((item, idx) => `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-card overflow-hidden">
+          <button type="button" onclick="toggleFaqItem('${item.id}')" aria-expanded="${idx === 0 ? 'true' : 'false'}" aria-controls="body-${item.id}" class="w-full text-left p-5 flex items-start justify-between gap-4 hover:bg-slate-50 transition touch-target">
+            <div>
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-tapis-blue bg-blue-50 px-2.5 py-0.5 rounded mb-1.5">${item.tag}</span>
+              <h3 class="font-display font-bold text-base text-tapis-navy leading-snug">${item.question}</h3>
+            </div>
+            <i data-lucide="chevron-down" id="icon-${item.id}" class="w-5 h-5 text-slate-400 shrink-0 mt-1 transition-transform ${idx === 0 ? 'rotate-180' : ''}"></i>
+          </button>
+          <div id="body-${item.id}" class="${idx === 0 ? '' : 'hidden'} px-5 pb-5 pt-1 border-t border-slate-100 space-y-3 text-sm text-tapis-slate leading-relaxed">
+            <p>${item.answer}</p>
+            ${item.journalSnippet ? `<div class="bg-tapis-navy text-amber-300 font-mono text-xs p-3.5 rounded-xl flex items-center justify-between gap-3"><pre class="whitespace-pre-wrap">${item.journalSnippet}</pre><button type="button" onclick="copyText(\`${item.journalSnippet}\`, 'Jurnal koreksi berhasil disalin')" class="px-3 py-1.5 rounded-lg bg-tapis-gold text-tapis-navy font-sans font-bold text-xs shrink-0">Salin Jurnal</button></div>` : ''}
+            ${item.externalLink ? `<div><a href="${item.externalLink.url}" target="_blank" rel="noopener noreferrer" class="touch-target inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-tapis-blue text-white font-semibold text-xs hover:bg-blue-800 transition"><span>${item.externalLink.label}</span><i data-lucide="external-link" class="w-3.5 h-3.5"></i></a></div>` : ''}
+          </div>
+        </div>
+      `).join('');
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function toggleFaqItem(id) {
+      const body = document.getElementById(`body-${id}`);
+      const icon = document.getElementById(`icon-${id}`);
+      const btn = body.previousElementSibling;
+      const isHidden = body.classList.contains('hidden');
+      body.classList.toggle('hidden', !isHidden);
+      icon.classList.toggle('rotate-180', isHidden);
+      btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+    }
+
+    function generateHaiTicket() {
+      const satker = document.getElementById('hai-satker').value.trim() || '[Kode Satker 6 Digit]';
+      const modul = document.getElementById('hai-modul').value;
+      const operator = document.getElementById('hai-operator').value.trim() || '[Nama & NIP Operator]';
+      const kendala = document.getElementById('hai-kendala').value.trim() || '[Uraian Kendala / Pesan Error]';
+      const draft = `Yth. Tim Layanan HAI Kemenkeu / Bidang PAPK Kanwil DJPb Lampung,\n\nMohon bantuan penyelesaian kendala operasional dengan rincian berikut:\n• Kode Satker : ${satker}\n• Nama / NIP  : ${operator}\n• Modul SAKTI : ${modul}\n• Uraian      : ${kendala}\n\nTerima kasih atas bantuan dan pendampingannya.`;
+      const previewBox = document.getElementById('hai-ticket-preview');
+      previewBox.textContent = draft;
+      previewBox.classList.remove('hidden');
+      copyText(draft, 'Draf tiket HAI Kemenkeu dibuat dan disalin ke clipboard!');
+    }
+
+    function setSurveyRating(stars) {
+      surveyRating = stars;
+      document.querySelectorAll('.star-btn').forEach(btn => {
+        const val = parseInt(btn.getAttribute('data-star'), 10);
+        btn.className = val <= stars
+          ? 'star-btn touch-target p-2 rounded-lg border border-tapis-gold bg-amber-50 text-tapis-gold transition'
+          : 'star-btn touch-target p-2 rounded-lg border border-slate-200 hover:border-tapis-gold text-slate-400 transition';
+      });
+    }
+
+    function submitFeedbackForm() {
+      const msg = document.getElementById('feedback-message').value.trim();
+      if (!surveyRating && !msg) {
+        showToast('Silakan pilih rating bintang atau tulis saran Anda terlebih dahulu.');
+        return;
+      }
+      document.getElementById('feedback-message').value = '';
+      setSurveyRating(0);
+      showToast('Terima kasih! Umpan balik Anda untuk DIALEK Lampung telah tercatat.');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      bindCommonModals();
+      renderFaqAccordion();
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

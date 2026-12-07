@@ -1,0 +1,96 @@
+/* ==========================================================================
+   DIALEK LAMPUNG — SHARED DESIGN SYSTEM & WCAG 2.1 AA STYLES
+   ========================================================================== */
+:root {
+  --font-scale: 16px;
+}
+
+html {
+  font-size: var(--font-scale);
+  font-family: 'Inter', sans-serif;
+  color: #1E293B;
+  background-color: #F8F9FB;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+*:focus-visible {
+  outline: 3px solid #C88A1E !important;
+  outline-offset: 2px !important;
+  border-radius: 6px;
+}
+
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+html.high-contrast {
+  background-color: #FFFFFF !important;
+  color: #000000 !important;
+}
+html.high-contrast body {
+  background-color: #FFFFFF !important;
+  color: #000000 !important;
+}
+html.high-contrast .bg-tapis-ivory,
+html.high-contrast .bg-slate-50,
+html.high-contrast .bg-slate-100 {
+  background-color: #FFFFFF !important;
+}
+html.high-contrast .bg-white {
+  background-color: #FFFFFF !important;
+  border: 2px solid #000000 !important;
+}
+html.high-contrast .text-tapis-slate,
+html.high-contrast .text-slate-600,
+html.high-contrast .text-slate-500 {
+  color: #000000 !important;
+}
+html.high-contrast .bg-tapis-navy,
+html.high-contrast .bg-tapis-deep {
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+}
+html.high-contrast .bg-tapis-blue {
+  background-color: #000000 !important;
+  color: #FFD700 !important;
+  border: 2px solid #FFD700 !important;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+::-webkit-scrollbar-thumb {
+  background: #94A3B8;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #64748B;
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); opacity: 0.5; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.animate-slide-right {
+  animation: slideInRight 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeScale {
+  from { transform: scale(0.97); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.animate-fade-scale {
+  animation: fadeScale 0.2s ease-out forwards;
+}
