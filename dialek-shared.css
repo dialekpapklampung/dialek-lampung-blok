@@ -1,5 +1,6 @@
 /* ==========================================================================
-   DIALEK LAMPUNG — SHARED DESIGN SYSTEM & WCAG 2.1 AA STYLES
+   DESIGN SYSTEM & WCAG 2.1 LEVEL AA ACCESSIBILITY STYLES
+   Tema: "Wibawa Fiskal Berbalut Wastra Tapis"
    ========================================================================== */
 :root {
   --font-scale: 16px;
@@ -20,17 +21,20 @@ h1, h2, h3, h4, .font-display {
   font-variant-numeric: tabular-nums;
 }
 
+/* High-visibility keyboard focus ring (WCAG 2.4.7) */
 *:focus-visible {
   outline: 3px solid #C88A1E !important;
   outline-offset: 2px !important;
   border-radius: 6px;
 }
 
+/* Minimum 44px touch target enforcement (WCAG 2.5.5) */
 .touch-target {
   min-height: 44px;
   min-width: 44px;
 }
 
+/* High Contrast Mode Toggle Styles */
 html.high-contrast {
   background-color: #FFFFFF !important;
   color: #000000 !important;
@@ -64,6 +68,7 @@ html.high-contrast .bg-tapis-blue {
   border: 2px solid #FFD700 !important;
 }
 
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -79,6 +84,7 @@ html.high-contrast .bg-tapis-blue {
   background: #64748B;
 }
 
+/* Subtle slide-in animation for drawers & modals */
 @keyframes slideInRight {
   from { transform: translateX(100%); opacity: 0.5; }
   to { transform: translateX(0); opacity: 1; }
