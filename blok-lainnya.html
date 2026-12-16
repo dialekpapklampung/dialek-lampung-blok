@@ -1,0 +1,260 @@
+<section id="view-lainnya" class="pillar-view hidden">
+  <div class="bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <nav aria-label="Breadcrumb" class="text-xs text-tapis-slate mb-3 flex items-center gap-1.5">
+        <button type="button" onclick="navigateTo('beranda')" class="hover:text-tapis-blue font-medium">Beranda</button>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+        <span class="font-semibold text-tapis-navy">Lainnya</span>
+      </nav>
+      <div class="border-l-4 border-tapis-gold pl-4">
+        <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-tapis-navy">
+          Lainnya
+        </h1>
+        <p class="text-sm sm:text-base text-tapis-slate mt-1.5 max-w-3xl">
+          Kumpulan informasi tambahan dan kanal pendukung Bidang PAPK Kanwil DJPb Provinsi Lampung.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="flex flex-col gap-3.5" role="region" aria-label="Daftar Topik Lainnya">
+
+      <!-- 1. Pengumuman -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-card overflow-hidden">
+        <button type="button" onclick="toggleLainnyaItem('pengumuman')" aria-expanded="false" aria-controls="panel-lainnya-pengumuman" class="w-full text-left px-5 py-4 flex items-center justify-between gap-4 hover:bg-slate-50 transition touch-target">
+          <span class="font-display font-bold text-sm sm:text-base text-tapis-navy">Pengumuman</span>
+          <i data-lucide="chevron-down" id="icon-lainnya-pengumuman" class="w-5 h-5 text-slate-400 shrink-0 transition-transform"></i>
+        </button>
+        <div id="panel-lainnya-pengumuman" class="hidden px-5 pb-5 pt-2 border-t border-slate-100 text-sm text-tapis-slate">
+          <div class="p-5 sm:p-6 bg-white border-t border-slate-200">
+            <div class="rounded-2xl bg-[#0F2342] text-white p-5 sm:p-6 shadow-md border border-[#1E3A66]">
+              <div class="flex items-start justify-between gap-4 pb-4 mb-5 border-b border-white/15">
+                <div>
+                  <span class="inline-block text-[11px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-full bg-[#C88A1E]/20 text-[#F3C669] mb-2">
+                    Informasi Resmi LKKL
+                  </span>
+                  <h4 class="text-base sm:text-lg font-bold text-[#F3C669] leading-snug">
+                    Pengumuman Penyampaian LKKL Tahun 2024 Audited
+                  </h4>
+                </div>
+              </div>
+
+              <ul class="space-y-3.5 text-sm leading-relaxed text-slate-100 list-disc pl-5 marker:text-[#F3C669]">
+                <li>
+                  Terkait batas waktu penyampaian LKKL adalah paling lambat tanggal
+                  <strong class="text-white font-semibold">9 Mei 2025</strong>
+                  sesuai Surat Direktur Jenderal Perbendaharaan Nomor
+                  <strong class="text-white font-semibold">S-95/PB/2025</strong>
+                  tanggal
+                  <strong class="text-white font-semibold">21 Maret 2025</strong>.
+                </li>
+                <li>
+                  Terkait penyampaian LKKL Tingkat UAPPA-W Tahun
+                  <strong class="text-white font-semibold">2024 Audited</strong>
+                  lingkup Kanwil DJPb Provinsi Lampung disampaikan melalui email
+                  <button
+                    type="button"
+                    onclick="copyText('sughat.papk.psapp@gmail.com', this)"
+                    class="inline-flex items-center gap-1 font-semibold text-[#F3C669] hover:text-white underline decoration-[#F3C669]/60 underline-offset-2 transition cursor-pointer"
+                    title="Salin alamat email"
+                  >
+                    <span>sughat.papk.psapp@gmail.com</span>
+                    <i data-lucide="copy" class="w-3.5 h-3.5 inline"></i>
+                  </button>
+                  dan mengunggah Surat Pengantar LK pada aplikasi
+                  <strong class="text-white font-semibold">MonSAKTI</strong>
+                  paling lambat tanggal
+                  <strong class="text-white font-semibold">9 Mei 2025</strong>.
+                </li>
+                <li>
+                  Seluruh satker agar melakukan
+                  <strong class="text-white font-semibold">tutup periode 14</strong>
+                  pada Aplikasi SAKTI sehingga LKKL Tahun
+                  <strong class="text-white font-semibold">2024 Audited</strong>
+                  pada Aplikasi MonSAKTI bersifat final.
+                </li>
+                <li>
+                  Agar memastikan kesamaan penyajian data antara salinan digital LKKL Tahun
+                  <strong class="text-white font-semibold">2024 Audited</strong>
+                  dengan data pada Aplikasi
+                  <strong class="text-white font-semibold">MonSAKTI</strong>.
+                </li>
+              </ul>
+
+              <div class="mt-5 pt-4 border-t border-white/15 text-sm leading-relaxed text-slate-100">
+                <p>
+                  Hal tersebut tertuang pada Surat Kepala Kanwil DJPb Provinsi Lampung Nomor
+                  <strong class="text-white font-semibold">S-347/WPB.08/2025</strong>
+                  tanggal
+                  <strong class="text-white font-semibold">16 April 2025</strong>
+                  hal Penyampaian Surat Direktur Jenderal Perbendaharaan Nomor
+                  <strong class="text-white font-semibold">S-95/PB/2025</strong>
+                  tentang Pelaksanaan Koreksi Data/Transaksi dan Penyampaian LKKL Tahun 2024 Audited dan Apresiasi atas Penyampaian LKKL Tingkat UAPPA-W Tahun 2024 Unaudited, yang dapat diunduh
+                  <a
+                    href="https://drive.google.com/file/d/1Vw2XKmyh7461b20q4zwEMTfmhO6rLC4m/view"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="font-semibold text-[#F3C669] hover:text-white underline underline-offset-2"
+                  >
+                    disini
+                  </a>.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. MoU -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-card overflow-hidden">
+        <button type="button" onclick="toggleLainnyaItem('mou')" aria-expanded="false" aria-controls="panel-lainnya-mou" class="w-full text-left px-5 py-4 flex items-center justify-between gap-4 hover:bg-slate-50 transition touch-target">
+          <span class="font-display font-bold text-sm sm:text-base text-tapis-navy">MoU</span>
+          <i data-lucide="chevron-down" id="icon-lainnya-mou" class="w-5 h-5 text-slate-400 shrink-0 transition-transform"></i>
+        </button>
+        <div id="panel-lainnya-mou" class="hidden px-5 pb-6 pt-4 border-t border-slate-100 space-y-6">
+          <div class="bg-tapis-navy text-white rounded-2xl p-5 sm:p-6 border border-slate-800 space-y-5">
+            <div class="text-center border-b border-slate-700/80 pb-4">
+              <span class="text-[11px] font-mono uppercase tracking-widest text-tapis-gold">Sinergi Kanwil DJPb Provinsi Lampung</span>
+              <h2 class="font-display font-extrabold text-xl sm:text-2xl text-white mt-1">Nota Kesepakatan</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+              <div class="lg:col-span-7 space-y-1.5">
+                <p class="font-display font-bold text-xs sm:text-sm uppercase tracking-wide text-tapis-gold">
+                  PROFIL PEMDA &amp; RESUME NOTA KESEPAKATAN ANTARA KANWIL DJPb PROVINSI LAMPUNG DENGAN PEMERINTAH DAERAH LINGKUP PROVINSI LAMPUNG
+                </p>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                  Pilih salah satu Pemerintah Daerah di bawah untuk membuka tautan Resume Nota Kesepakatan, Profil Pemda, maupun Monitoring.
+                </p>
+              </div>
+
+              <div class="lg:col-span-5 bg-white/5 border border-slate-700 rounded-xl p-4 space-y-2">
+                <p class="font-display font-bold text-xs sm:text-sm uppercase tracking-wide text-white">
+                  MONITORING PENGUMPULAN DATA APBD
+                </p>
+                <p class="text-xs text-slate-200 leading-relaxed">
+                  Monitoring pengumpulan Laporan Keuangan Pemerintah Daerah dapat diakses pada
+                  <a href="https://drive.google.com/drive/u/2/folders/18Zxn2fGtDB1-DDZ4OscD06TapUKRcERj?usp=sharing" target="_blank" rel="noopener noreferrer" class="text-tapis-gold font-semibold underline hover:text-amber-300">
+                    link ini
+                  </a>.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div id="mou-pemda-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        </div>
+      </div>
+
+      <!-- 3. MATERI PEMBINAAN ONLINE DIREKTORAT APK-DJPb -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-card overflow-hidden">
+        <button type="button" onclick="toggleLainnyaItem('pembinaan-apk')" aria-expanded="false" aria-controls="panel-lainnya-pembinaan-apk" class="w-full text-left px-5 py-4 flex items-center justify-between gap-4 hover:bg-slate-50 transition touch-target">
+          <span class="font-display font-bold text-sm sm:text-base text-tapis-navy">Materi Pembinaan Online Direktorat APK-DJPb</span>
+          <i data-lucide="chevron-down" id="icon-lainnya-pembinaan-apk" class="w-5 h-5 text-slate-400 shrink-0 transition-transform"></i>
+        </button>
+        <div id="panel-lainnya-pembinaan-apk" class="lainnya-panel hidden space-y-5">
+          <div class="rounded-2xl border border-slate-200 bg-gradient-to-r from-[#0F2342] via-[#16325B] to-[#0F2342] p-5 text-white shadow-sm">
+            <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <span class="inline-block rounded-full bg-[#C88A1E]/20 px-3 py-0.5 text-xs font-semibold tracking-wide text-[#F3C669] border border-[#C88A1E]/40">
+                  DIREKTORAT APK – DJPb
+                </span>
+                <h3 class="mt-2 text-lg font-bold tracking-tight text-white">
+                  Materi Pembinaan Online Direktorat APK-DJPb
+                </h3>
+                <p class="mt-1 text-xs sm:text-sm text-slate-200"></p>
+              </div>
+              <div class="shrink-0 rounded-xl bg-white/10 px-3.5 py-2 text-right backdrop-blur-xs">
+                <div class="text-[11px] uppercase tracking-wider text-slate-300">Total Materi</div>
+                <div id="pembinaan-apk-count" class="text-base font-bold text-[#F3C669]">17 Materi</div>
+              </div>
+            </div>
+          </div>
+          <div id="pembinaan-apk-grid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+        </div>
+      </div>
+
+      <!-- 4. Kebijakan Akuntansi Pemerintah Daerah -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-card overflow-hidden">
+        <button type="button" onclick="toggleLainnyaItem('kebijakan-pemda')" aria-expanded="false" aria-controls="panel-lainnya-kebijakan-pemda" class="w-full text-left px-5 py-4 flex items-center justify-between gap-4 hover:bg-slate-50 transition touch-target">
+          <span class="font-display font-bold text-sm sm:text-base text-tapis-navy">Kebijakan Akuntansi Pemerintah Daerah</span>
+          <i data-lucide="chevron-down" id="icon-lainnya-kebijakan-pemda" class="w-5 h-5 text-slate-400 shrink-0 transition-transform"></i>
+        </button>
+        <div id="panel-lainnya-kebijakan-pemda" class="hidden px-5 pb-5 pt-2 border-t border-slate-100 text-sm text-tapis-slate">
+          <div id="kebijakan-pemda-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4"></div>
+        </div>
+      </div>
+
+      <!-- 5. Data LKPD Pemerintah Daerah -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-card overflow-hidden">
+        <button type="button" onclick="toggleLainnyaItem('lkpd-pemda')" aria-expanded="false" aria-controls="panel-lainnya-lkpd-pemda" class="w-full text-left px-5 py-4 flex items-center justify-between gap-4 hover:bg-slate-50 transition touch-target">
+          <span class="font-display font-bold text-sm sm:text-base text-tapis-navy">Data LKPD Pemerintah Daerah</span>
+          <i data-lucide="chevron-down" id="icon-lainnya-lkpd-pemda" class="w-5 h-5 text-slate-400 shrink-0 transition-transform"></i>
+        </button>
+        <div id="panel-lainnya-lkpd-pemda" class="hidden px-5 pb-5 pt-2 border-t border-slate-100 text-sm text-tapis-slate">
+          <div class="bg-tapis-navy text-white rounded-2xl p-5 sm:p-6 border border-slate-800 space-y-3 mb-5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-700/80 pb-4">
+              <div>
+                <span class="text-[11px] font-mono uppercase tracking-widest text-tapis-gold">
+                  Repositori Laporan Keuangan Daerah • Kanwil DJPb Lampung
+                </span>
+                <h2 class="font-display font-extrabold text-xl sm:text-2xl text-white mt-1">
+                  Data LKPD Pemerintah Daerah
+                </h2>
+              </div>
+              <span id="lkpd-pemda-count" class="inline-flex items-center self-start sm:self-center px-3 py-1 rounded-full text-xs font-mono font-bold bg-tapis-gold/15 text-tapis-gold border border-tapis-gold/40">
+                16 Pemerintah Daerah
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Klik tautan buka file di samping nama Pemerintah Daerah untuk mengakses dokumen Data LKPD di Google Drive.
+            </p>
+          </div>
+
+          <div id="lkpd-pemda-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+      </div>
+
+      <!-- 6. Visitor Counter -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-card overflow-hidden">
+        <button type="button" onclick="toggleLainnyaItem('visitor-counter')" aria-expanded="false" aria-controls="panel-lainnya-visitor-counter" class="w-full text-left px-5 py-4 flex items-center justify-between gap-4 hover:bg-slate-50 transition touch-target">
+          <span class="font-display font-bold text-sm sm:text-base text-tapis-navy">Visitor Counter</span>
+          <i data-lucide="chevron-down" id="icon-lainnya-visitor-counter" class="w-5 h-5 text-slate-400 shrink-0 transition-transform"></i>
+        </button>
+        <div id="panel-lainnya-visitor-counter" class="lainnya-panel hidden mt-4">
+          <div class="rounded-2xl border border-slate-800 bg-[#0d1117] p-6 text-white shadow-sm">
+            <div class="flex flex-col items-center justify-center py-2">
+              <div id="fvc-widget-slot" class="inline-flex flex-col items-center">
+                <a
+                  id="fvc-top-link"
+                  href="https://www.freevisitorcounter.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mb-1.5 text-[11px] font-medium tracking-wide text-slate-300 underline decoration-slate-500 underline-offset-2 hover:text-white"
+                >
+                  Freevisitorcounter
+                </a>
+
+                <div class="overflow-hidden rounded-[2px] border border-slate-500/70 bg-[#1a202c] text-center shadow-sm min-w-[118px]">
+                  <div class="border-b border-slate-600/70 bg-[#e2e8f0] px-2.5 py-0.5 text-[10px] font-semibold leading-tight text-slate-800">
+                    VisitorCounter
+                  </div>
+                  <div
+                    id="vc-count-value"
+                    class="px-3 py-1.5 font-mono text-lg font-bold tracking-wider text-white tabular-nums"
+                  >
+                    330
+                  </div>
+                </div>
+              </div>
+
+              <div id="fvc-external-code" class="mt-3 empty:hidden"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
