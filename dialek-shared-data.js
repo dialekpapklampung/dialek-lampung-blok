@@ -1,42 +1,6 @@
-/* ==========================================================================
-   DIALEK LAMPUNG — SHARED DATA & COMMON UI HELPERS
-   ========================================================================== */
-function configureDialekTailwind() {
-  if (typeof tailwind !== 'undefined') {
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            tapis: {
-              navy: '#0F2342',
-              deep: '#09172E',
-              blue: '#1B4F9C',
-              gold: '#C88A1E',
-              goldLight: '#F3E5C8',
-              maroon: '#7E1D26',
-              maroonLight: '#F9E6E8',
-              ivory: '#F8F9FB',
-              ink: '#1E293B',
-              slate: '#475569'
-            }
-          },
-          fontFamily: {
-            display: ['"Plus Jakarta Sans"', 'sans-serif'],
-            sans: ['"Inter"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace']
-          },
-          boxShadow: {
-            'card': '0 2px 10px -2px rgba(15, 35, 66, 0.06), 0 1px 3px -1px rgba(15, 35, 66, 0.04)',
-            'card-hover': '0 12px 24px -6px rgba(15, 35, 66, 0.12), 0 4px 8px -2px rgba(15, 35, 66, 0.06)',
-            'floating': '0 16px 32px -8px rgba(15, 35, 66, 0.16)'
-          }
-        }
-      }
-    };
-  }
-}
-configureDialekTailwind();
-
+// --------------------------------------------------------------------------
+// 1. STRUCTURED KNOWLEDGE REPOSITORY
+// --------------------------------------------------------------------------
 const DOCUMENTS_DB = {
   'pta-03-psap-16': {
     id: 'pta-03-psap-16',
@@ -307,21 +271,21 @@ const DOCUMENTS_DB = {
   },
   'pengumuman-lkkl-2025': {
     id: 'pengumuman-lkkl-2025',
-    pillar: 'beranda',
-    category: 'Pengumuman Resmi',
-    number: 'S-347/WPB.08/2025 & S-95/PB/2025',
+    title: 'Surat Kanwil DJPb Provinsi Lampung No. S-347/WPB.08/2025',
+    category: 'Pengumuman • LKKL 2024 Audited',
+    number: 'S-347/WPB.08/2025',
     year: '2025',
-    issuer: 'Kanwil DJPb Provinsi Lampung & Dirjen Perbendaharaan',
-    status: 'Wajib Dipedomani',
+    issuer: 'Kanwil DJPb Provinsi Lampung',
+    status: 'Resmi',
     statusTone: 'maroon',
-    title: 'Penyampaian LKKL Audited dan Tutup Periode 14 Aplikasi SAKTI',
-    summary: 'Menindaklanjuti Surat Dirjen Perbendaharaan No. S-95/PB/2025 dan Surat Kepala Kanwil DJPb Provinsi Lampung No. S-347/WPB.08/2025, seluruh UAPPA-W dan Satker BLU diminta menyelesaikan tutup permanen Periode 14 SAKTI dan menyampaikan LKKL Audited paling lambat 9 Mei.',
+    summary: 'Penyampaian Surat Dirjen Perbendaharaan No. S-95/PB/2025 (21 Maret 2025) tentang Pelaksanaan Koreksi Data/Transaksi dan Penyampaian LKKL Tahun 2024 Audited (batas akhir 9 Mei 2025) serta Apresiasi LKKL Tingkat UAPPA-W Tahun 2024 Unaudited.',
     highlights: [
-      'Pastikan seluruh jurnal penyesuaian Audited telah diposting dan status rekonsiliasi TDK = 0.',
-      'Lakukan tutup buku permanen pada Modul Persediaan, Aset Tetap, Piutang, hingga Modul GLP Periode 14.',
-      'Unggah softcopy LKKL Audited pada aplikasi MonSAKTI dan kirimkan ke sughat.papk.psapp@gmail.com.'
+      'Batas waktu penyampaian LKKL paling lambat 9 Mei 2025 sesuai Surat Dirjen Perbendaharaan No. S-95/PB/2025 tanggal 21 Maret 2025.',
+      'LKKL Tingkat UAPPA-W Tahun 2024 Audited dikirim via email sughat.papk.psapp@gmail.com dan Surat Pengantar LK diunggah di MonSAKTI paling lambat 9 Mei 2025.',
+      'Seluruh satker melakukan tutup periode 14 pada Aplikasi SAKTI agar data di MonSAKTI bersifat final.',
+      'Memastikan kesamaan data antara salinan digital LKKL Tahun 2024 Audited dan Aplikasi MonSAKTI.'
     ],
-    driveUrl: 'https://sites.google.com/view/dialeklampung/pengumuman'
+    driveUrl: 'https://drive.google.com/file/d/1Vw2XKmyh7461b20q4zwEMTfmhO6rLC4m/view'
   },
   'agenda-bimtek-nkf': {
     id: 'agenda-bimtek-nkf',
@@ -408,6 +372,60 @@ const DOCUMENTS_DB = {
     ],
     driveUrl: 'https://drive.google.com/drive/folders/1lxb2iQQy7S2Z1z07DcU7AUM6C6pVBJ0Q'
   },
+  'kajian-sem1-2024': {
+    id: 'kajian-sem1-2024',
+    pillar: 'publikasi',
+    category: 'Kajian Bidang PAPK',
+    number: 'KAJIAN-PAPK/SEM-I/2024',
+    year: '2024',
+    issuer: 'Bidang PAPK Kanwil DJPb Provinsi Lampung',
+    status: 'Naskah Lengkap',
+    statusTone: 'emerald',
+    title: 'Analisis Tematik Semester I 2024: Belanja Modal (Akun 52), Aset Tetap (Akun 13), dan Anomali Penurunan Nilai Aset Tetap serta Pengungkapannya pada Laporan Keuangan Pemda Provinsi Lampung (2017–2023)',
+    summary: 'Kajian atas pengelolaan belanja modal, pencatatan aset tetap, serta anomali penurunan nilai aset tetap dan pengungkapannya pada laporan keuangan entitas pelaporan Pemerintah Daerah di Provinsi Lampung periode 2017–2023.',
+    highlights: [
+      'Evaluasi kesesuaian klasifikasi Belanja Modal (kelompok 52) dan pencatatan Aset Tetap (kelompok 13).',
+      'Identifikasi anomali penurunan nilai aset tetap serta ketepatan pengungkapannya pada LKPD.',
+      'Periode observasi: Tahun 2017–2023 pada entitas pelaporan Pemda di Provinsi Lampung.'
+    ],
+    driveUrl: 'https://drive.google.com/file/d/1q7ysahkrAq9owr3d56-oruDwTqqcEgc2/view'
+  },
+  'kajian-sem2-2024': {
+    id: 'kajian-sem2-2024',
+    pillar: 'publikasi',
+    category: 'Kajian Bidang PAPK',
+    number: 'KAJIAN-PAPK/SEM-II/2024',
+    year: '2024',
+    issuer: 'Bidang PAPK Kanwil DJPb Provinsi Lampung',
+    status: 'Naskah Lengkap',
+    statusTone: 'emerald',
+    title: 'Analisis Tematik Semester II 2024: Asas Legalitas Peraturan Daerah dalam Pengelolaan Keuangan Daerah, Rasio Kemandirian, dan Kecukupan Kas di Pemda Lingkup Provinsi Lampung',
+    summary: 'Kajian tematik mengenai aspek legalitas peraturan daerah dalam pengelolaan keuangan daerah serta analisis rasio kemandirian dan kecukupan kas pada Pemerintah Daerah lingkup Provinsi Lampung.',
+    highlights: [
+      'Tinjauan asas legalitas Perda dalam tata kelola dan pengelolaan keuangan daerah.',
+      'Analisis rasio kemandirian keuangan daerah dan tingkat kecukupan kas.',
+      'Rekomendasi penguatan tata kelola fiskal bagi Pemda lingkup Provinsi Lampung.'
+    ],
+    driveUrl: 'https://drive.google.com/file/d/115WxUjNxJ-UHCimxQwmoz7nJpHPXMMg6/view'
+  },
+  'kajian-sem1-2025': {
+    id: 'kajian-sem1-2025',
+    pillar: 'publikasi',
+    category: 'Kajian Bidang PAPK',
+    number: 'KAJIAN-PAPK/SEM-I/2025',
+    year: '2025',
+    issuer: 'Bidang PAPK Kanwil DJPb Provinsi Lampung',
+    status: 'Naskah Lengkap',
+    statusTone: 'emerald',
+    title: 'Analisis Tematik Semester I 2025: Pola Penggunaan Dana Transfer ke Daerah dari Arus Kas Keluar Aktivitas Operasi, Investasi, dan Pendanaan atau Pembiayaan terhadap Pengentasan Kemiskinan dan Pengangguran di Pemda Lingkup Provinsi Lampung 2024',
+    summary: 'Analisis pola penggunaan dana Transfer ke Daerah (TKD) berdasarkan arus kas keluar aktivitas operasi, investasi, serta pendanaan atau pembiayaan dan keterkaitannya dengan pengentasan kemiskinan dan pengangguran di Pemda lingkup Provinsi Lampung periode 2024.',
+    highlights: [
+      'Pemetaan arus kas keluar aktivitas operasi, investasi, serta pendanaan/pembiayaan terkait penggunaan dana TKD.',
+      'Kajian keterkaitan pola belanja/arus kas daerah dengan indikator kemiskinan dan pengangguran.',
+      'Periode data: Tahun 2017–2024 di Pemerintah Daerah lingkup Provinsi Lampung.'
+    ],
+    driveUrl: 'https://drive.google.com/file/d/1tCA6z-xdoK-5Sv-Cuoun5a2mKK2vWQav/view'
+  },
   'kajian-sem2-2025': {
     id: 'kajian-sem2-2025',
     pillar: 'publikasi',
@@ -424,7 +442,7 @@ const DOCUMENTS_DB = {
       'Penerapan lima asas administrasi perpajakan daerah untuk akuntabilitas Neraca Pemda.',
       'Dirumuskan bersama narasumber Bapenda kabupaten/kota se-Provinsi Lampung.'
     ],
-    driveUrl: 'https://sites.google.com/view/dialeklampung/hasil-kajian'
+    driveUrl: 'https://drive.google.com/file/d/1uC-VamEYiTcQ-qwKXGG0X-W1FhvhzmY7/view'
   },
   'paparan-dkt-2025': {
     id: 'paparan-dkt-2025',
@@ -480,16 +498,34 @@ const DOCUMENTS_DB = {
 };
 
 const HOME_UPDATE_IDS = [
-  'pta-03-psap-16', 'pta-09-psap-17', 'pta-10-psap-17', 'pta-36-psap-18-ptnp',
-  'pta-38-psap-19-pengaturan-bersama', 'telaah-lk-sem1-2026', 'juknis-akuntansi-35',
-  'pmk-100-2025', 'juknis-19-rev3', 'juknis-19-rev2', 'juknis-akuntansi-26',
-  'juknis-19-rev1', 'juknis-akuntansi-25'
+  'pta-03-psap-16',
+  'pta-09-psap-17',
+  'pta-10-psap-17',
+  'pta-36-psap-18-ptnp',
+  'pta-38-psap-19-pengaturan-bersama',
+  'telaah-lk-sem1-2026',
+  'juknis-akuntansi-35',
+  'pmk-100-2025',
+  'juknis-19-rev3',
+  'juknis-19-rev2',
+  'juknis-akuntansi-26',
+  'juknis-19-rev1',
+  'juknis-akuntansi-25'
 ];
 
 const SAP_REPOSITORY_IDS = [
-  'pta-03-psap-16', 'pta-09-psap-17', 'pta-10-psap-17', 'pta-36-psap-18-ptnp',
-  'pta-38-psap-19-pengaturan-bersama', 'sap-psap', 'sap-bultek', 'sap-isap',
-  'sap-juknis', 'juknis-akuntansi-35', 'juknis-19-rev3', 'juknis-akuntansi-26',
+  'pta-03-psap-16',
+  'pta-09-psap-17',
+  'pta-10-psap-17',
+  'pta-36-psap-18-ptnp',
+  'pta-38-psap-19-pengaturan-bersama',
+  'sap-psap',
+  'sap-bultek',
+  'sap-isap',
+  'sap-juknis',
+  'juknis-akuntansi-35',
+  'juknis-19-rev3',
+  'juknis-akuntansi-26',
   'juknis-akuntansi-25'
 ];
 
@@ -533,12 +569,48 @@ const PERATURAN_ITEMS = [
 ];
 
 const BUKU_HKPD_ITEMS = [
-  { quarter: 'Triwulan II Tahun 2025', year: '2025', publisher: 'DJPK Kemenkeu RI', desc: 'Himpunan peraturan dan kebijakan pelaksanaan Hubungan Keuangan antara Pemerintah Pusat dan Pemerintahan Daerah periode April–Juni 2025.', driveUrl: 'https://drive.google.com/file/d/16QxHVTzMJUFMvoXWqiUcXQKCNVZ7_WDL/view' },
-  { quarter: 'Triwulan I Tahun 2025', year: '2025', publisher: 'DJPK Kemenkeu RI', desc: 'Kompilasi regulasi pelaksanaan HKPD, Transfer ke Daerah (TKD), dan pajak/retribusi daerah periode Januari–Maret 2025.', driveUrl: 'https://drive.google.com/file/d/1tPFzuXQ2EuH7wH59VAtjEMXD_WvBoJHI/view' },
-  { quarter: 'Triwulan IV Tahun 2024', year: '2024', publisher: 'DJPK Kemenkeu RI', desc: 'Kompilasi regulasi penutupan tahun anggaran dan pengelolaan keuangan daerah periode Oktober–Desember 2024.', driveUrl: 'https://drive.google.com/file/d/15N4_aqJ-8VJUeP3Q7U8NJrasRmgboX3a/view' },
-  { quarter: 'Triwulan III Tahun 2024', year: '2024', publisher: 'DJPK Kemenkeu RI', desc: 'Himpunan kebijakan teknis pelaksanaan HKPD dan sinergi fiskal pusat-daerah periode Juli–September 2024.', driveUrl: 'https://drive.google.com/file/d/11lkgkaq4hjiArMjEsAKEVBUuYsw4WHTq/view' },
-  { quarter: 'Triwulan II Tahun 2024', year: '2024', publisher: 'DJPK Kemenkeu RI', desc: 'Kompilasi regulasi pelaksanaan HKPD periode April–Juni 2024.', driveUrl: 'https://drive.google.com/file/d/1BbB1ENpQRNOzaXJGukDKDfmvxTdewkxW/view' },
-  { quarter: 'Triwulan I Tahun 2024', year: '2024', publisher: 'DJPK Kemenkeu RI', desc: 'Kompilasi awal regulasi turunan UU HKPD periode Januari–Maret 2024.', driveUrl: 'https://drive.google.com/file/d/1OZJkqRZquqOMkuNsqUtE6ahDFcXoaYmG/view' }
+  {
+    quarter: 'Triwulan II Tahun 2025',
+    year: '2025',
+    publisher: 'DJPK Kemenkeu RI',
+    desc: 'Himpunan peraturan dan kebijakan pelaksanaan Hubungan Keuangan antara Pemerintah Pusat dan Pemerintahan Daerah periode April–Juni 2025.',
+    driveUrl: 'https://drive.google.com/file/d/16QxHVTzMJUFMvoXWqiUcXQKCNVZ7_WDL/view'
+  },
+  {
+    quarter: 'Triwulan I Tahun 2025',
+    year: '2025',
+    publisher: 'DJPK Kemenkeu RI',
+    desc: 'Kompilasi regulasi pelaksanaan HKPD, Transfer ke Daerah (TKD), dan pajak/retribusi daerah periode Januari–Maret 2025.',
+    driveUrl: 'https://drive.google.com/file/d/1tPFzuXQ2EuH7wH59VAtjEMXD_WvBoJHI/view'
+  },
+  {
+    quarter: 'Triwulan IV Tahun 2024',
+    year: '2024',
+    publisher: 'DJPK Kemenkeu RI',
+    desc: 'Kompilasi regulasi penutupan tahun anggaran dan pengelolaan keuangan daerah periode Oktober–Desember 2024.',
+    driveUrl: 'https://drive.google.com/file/d/15N4_aqJ-8VJUeP3Q7U8NJrasRmgboX3a/view'
+  },
+  {
+    quarter: 'Triwulan III Tahun 2024',
+    year: '2024',
+    publisher: 'DJPK Kemenkeu RI',
+    desc: 'Himpunan kebijakan teknis pelaksanaan HKPD dan sinergi fiskal pusat-daerah periode Juli–September 2024.',
+    driveUrl: 'https://drive.google.com/file/d/11lkgkaq4hjiArMjEsAKEVBUuYsw4WHTq/view'
+  },
+  {
+    quarter: 'Triwulan II Tahun 2024',
+    year: '2024',
+    publisher: 'DJPK Kemenkeu RI',
+    desc: 'Kompilasi regulasi pelaksanaan HKPD periode April–Juni 2024.',
+    driveUrl: 'https://drive.google.com/file/d/1BbB1ENpQRNOzaXJGukDKDfmvxTdewkxW/view'
+  },
+  {
+    quarter: 'Triwulan I Tahun 2024',
+    year: '2024',
+    publisher: 'DJPK Kemenkeu RI',
+    desc: 'Kompilasi awal regulasi turunan UU HKPD periode Januari–Maret 2024.',
+    driveUrl: 'https://drive.google.com/file/d/1OZJkqRZquqOMkuNsqUtE6ahDFcXoaYmG/view'
+  }
 ];
 
 const SAKTI_MODULES = [
@@ -598,24 +670,168 @@ const SAKTI_MODULES = [
 ];
 
 const AKADEMI_ITEMS = [
-  { year: '2024', path: 'Tindak Lanjut BPK & MonSAKTI', source: 'Materi Sosialisasi', title: 'Pendampingan Penyelesaian TDK dan To Do List Periode Agustus 2024', desc: 'Pendampingan Penyelesaian TDK dan To Do List Periode Agustus 2024 diselenggarakan oleh Dit. APK pada tanggal 11 September 2024', driveUrl: 'https://docs.google.com/presentation/d/1RsrewGbVf-H7Q5-YwkbuNbpSX5cV2OIn/edit#slide=id.p1', youtubeUrl: 'https://youtu.be/HD9CqazA3rc?si=LKWOgmm2LcNWRSkV' },
-  { year: '2023', path: 'Tindak Lanjut BPK & MonSAKTI', source: 'Materi Sosialisasi', title: 'Pendampingan Tindak Lanjut Temuan BPK RI (terkait Aset) atas LKKL Tahun 2023 Audited', desc: 'Sosialisasi tentang tindak lanjut atas temuan BPK RI terkait Aset atas LKKL Tahun 2023 Audited', driveUrl: 'https://drive.google.com/drive/folders/1elb0sdpPwIwgwUn2f3ithExQWURYGcDV', youtubeUrl: 'https://youtu.be/TncvdEDHeWg?si=FWvsffR3F2XLIAuq' },
-  { year: '2023', path: 'Penyusunan & Telaah LKKL', source: 'Materi Sosialisasi', title: 'Telaah Laporan Keuangan K/L', desc: 'Sosialisasi terkait Telaah Laporan Keuangan Pemerintah Pusat pada tanggal 20 Desember 2023', driveUrl: 'https://drive.google.com/drive/folders/1elb0sdpPwIwgwUn2f3ithExQWURYGcDV', youtubeUrl: 'https://youtu.be/TncvdEDHeWg?si=FWvsffR3F2XLIAuq' },
-  { year: '2023', path: 'Tindak Lanjut BPK & MonSAKTI', source: 'Materi Sosialisasi', title: 'Pendampingan Penyelesaian TDK dan To Do List', desc: 'Sosialisasi terkait Penyelesaian TDK dan To Do List MonSAKTI pada tanggal 13 Desember 2023', driveUrl: 'https://docs.google.com/presentation/d/15YuZ4Bv8d4X1zM5bqshs0FWYFgVTQCgq/edit', youtubeUrl: 'https://youtu.be/fIxecVi9154?si=kLwWqGbMS-F88XPO' },
-  { year: '2023', path: 'Operasional SAKTI & RPATA', source: 'Materi Sosialisasi', title: 'Petunjuk Teknis RPATA', desc: 'Sosialisasi terkait Petunjuk Teknis Rekening Penampungan Akhir Tahun anggaran (RPATA) pada tanggal 6 Desember 2023', driveUrl: 'https://docs.google.com/presentation/d/1kZe0PkogxCrsEnuGGVIA-HimOm84z__B/edit#slide=id.p11', youtubeUrl: 'https://youtu.be/tn2nYoyQ6as?si=d5y0Q8J2Iz9WVUg9' },
-  { year: '2023', path: 'Operasional SAKTI & RPATA', source: 'Materi Sosialisasi', title: 'Modul Bendahara SAKTI', desc: 'Sosialisasi terkait modul bendahara aplikasi sakti pada tanggal 29 November 2023', driveUrl: 'https://drive.google.com/drive/folders/1n9d7ofbxTofe6xaMmhM5-NgBh0EVyzcP', youtubeUrl: 'https://youtu.be/5RNt_kvYsjg?si=aOc7SOk6lfUzXPpj' },
-  { year: '2023', path: 'Operasional SAKTI & RPATA', source: 'Materi Sosialisasi', title: 'Penatausahaan BMN', desc: 'Sosialisasi Penatausahaan/pengelolaan BMN pada tanggal 22 November 2023', driveUrl: '', youtubeUrl: 'https://youtu.be/xYSiQ9DGS1c?si=Mwlwk2D4KJFhhZDe' },
-  { year: '2023', path: 'Operasional SAKTI & RPATA', source: 'Materi Sosialisasi', title: 'Petunjuk Teknis Akuntansi Rekening Penampungan Akhir Tahun', desc: 'Sosialisasi Petunjuk Teknis Akuntansi Rekening Penampungan Akhir Tahun Anggaran tanggal 8 November 2023', driveUrl: 'https://drive.google.com/drive/folders/1LghkGqosv7yjI2lmXXnMcG4rZ3_HlcVC', youtubeUrl: 'https://youtu.be/tn2nYoyQ6as?si=TnHzf6BYrLF26VuU' },
-  { year: '2023', path: 'Operasional SAKTI & RPATA', source: 'Materi Sosialisasi', title: 'Petunjuk Teknis Akuntansi Aset Tetap', desc: 'Sosialisasi Petunjuk Teknis Akuntansi Aset Tetap tanggal 1 November 2023', driveUrl: '', youtubeUrl: 'https://www.youtube.com/live/cBuX71AM0-w?si=olDdnrbqGS6pWyjf' },
-  { year: '2023', path: 'Penyusunan & Telaah LKKL', source: 'Materi Sosialisasi', title: 'Belanja Bantuan Pemerintah', desc: 'Sosialisasi Belanja Bantuan Pemerintah tanggal 27 Oktober 2023', driveUrl: 'https://docs.google.com/presentation/d/1AC6kczKzXCgEXihhHzlVGP1dXHuStEDF/edit', youtubeUrl: 'https://www.youtube.com/live/cBuX71AM0-w?si=olDdnrbqGS6pWyjf' },
-  { year: '2023', path: 'Penyusunan & Telaah LKKL', source: 'Materi Sosialisasi', title: 'Perdirjen Perbendaharaan Per-8/PB/2023', desc: 'Sosialisasi Peraturan Direktur Jenderal Perbendaharaan Nomor Per-8/PB/2023 tanggal 4 Oktober 2023', driveUrl: 'https://docs.google.com/presentation/d/1SzlG2vMv2DyQdfKIq5eWnlt9vZUKHjhQ/edit?slide=id.p1#slide=id.p1', youtubeUrl: 'https://www.youtube.com/live/cBuX71AM0-w?si=olDdnrbqGS6pWyjf' },
-  { year: '2023', path: 'Penyusunan & Telaah LKKL', source: 'Materi Sosialisasi', title: 'Penerapan, Penilaian, dan Reviu PIPK', desc: 'Bimbingan Sistem Akuntansi dan Pelaporan Keuangan pada tanggal 29 Agustus 2023 dengan topik "Penerapan, Penilaian, dan Reviu PIPK"', driveUrl: 'https://docs.google.com/presentation/d/1oiUwo8YOt0IW17avWWE3uaQGw7AvA92v/edit?usp=sharing&ouid=104651751082194325660&rtpof=true&sd=true', youtubeUrl: 'https://youtu.be/roOXvSzmO0A?si=19UjUYjDYWxHdUdQ' },
-  { year: '2023', path: 'Operasional SAKTI & RPATA', source: 'Bimtek Dit. APK', title: 'Pengelolaan Piutang', desc: 'Bimbingan Sistem Akuntansi dan Pelaporan Keuangan pada tanggal 23 Agustus 2023 dengan topik "Pengelolaan Piutang"', driveUrl: 'https://docs.google.com/presentation/d/128Khk_2WQrL1P5aFAyPeJSqfYJ3BlHzo/edit', youtubeUrl: 'https://youtu.be/roOXvSzmO0A?si=rxNaclOudSjsKHfH' },
-  { year: '2023', path: 'Penyusunan & Telaah LKKL', source: 'Bimtek Akuntansi', title: 'Akuntansi Hibah', desc: 'Bimbingan Sistem Akuntansi dan Pelaporan Keuangan pada tanggal 9 Agustus 2023 dengan topik "Akuntansi Hibah"', driveUrl: 'https://docs.google.com/presentation/d/1iqw7ONW7Hr3t0atYXMFb9CmivoWyq6lV/edit', youtubeUrl: 'https://youtu.be/roOXvSzmO0A?si=KfAfUkI0Sl68RiAD' },
-  { year: '2023', path: 'Penyusunan & Telaah LKKL', source: 'Bimtek Akuntansi', title: 'Telaah dan Analisis Laporan Keuangan BLU', desc: 'Bimbingan Sistem Akuntansi dan Pelaporan Keuangan pada tanggal 2 Agustus 2023 dengan topik "Telaah dan Analisis LK BLU"', driveUrl: 'https://docs.google.com/presentation/d/128Khk_2WQrL1P5aFAyPeJSqfYJ3BlHzo/edit', youtubeUrl: 'https://drive.google.com/file/d/1EBRjVhRqejpNbMKFXNX7mjRaSz2QvwST/view' },
-  { year: '2023', path: 'Penyusunan & Telaah LKKL', source: 'Bimtek Akuntansi', title: 'Penyuluhan SAI', desc: 'Bimbingan Sistem Akuntansi dan Pelaporan Keuangan pada tanggal 26 Juli 2023 dengan topik "Penyuluhan SAI"', driveUrl: 'https://drive.google.com/drive/folders/1Qd7z3oe5oI_gvG6TWACjsvpv8KapkMgK', youtubeUrl: 'https://youtu.be/4joflN66HgE?si=kwZg2Xz-qqlVw56T' },
-  { year: '2023', path: 'Tindak Lanjut BPK & MonSAKTI', source: 'Bimtek Akuntansi', title: 'Monitoring TDK', desc: 'Bimbingan Sistem Akuntansi dan Pelaporan Keuangan pada tanggal 6 Juli 2023 dengan topik "MONITORING TDK"', driveUrl: '', youtubeUrl: 'https://www.youtube.com/watch?v=3kN4DYdoce4' },
-  { year: '2023', path: 'Penyusunan & Telaah LKKL', source: 'Bimtek Akuntansi', title: 'Kebijakan Akuntansi Berbasis Akrual', desc: 'Bimbingan Sistem Akuntansi dan Pelaporan Keuangan pada tanggal 12 Juli 2023 dengan topik "Kebijakan Akuntansi Akrual"', driveUrl: 'https://drive.google.com/file/d/1hZLsxnP6noGhFHcbeW0v8UawQiX5CWE9/view', youtubeUrl: 'https://youtu.be/gx97gjDM5k4?si=WsIIK1B2wBAofjAN' },
+  {
+    year: '2024',
+    path: 'Tindak Lanjut BPK & MonSAKTI',
+    source: 'Materi Sosialisasi',
+    title: 'Pendampingan Penyelesaian TDK dan To Do List Periode Agustus 2024',
+    desc: 'Pendampingan Penyelesaian TDK dan To Do List Periode Agustus 2024 diselenggarakan oleh Dit. APK pada tanggal 11 September 2024',
+    driveUrl: 'https://docs.google.com/presentation/d/1RsrewGbVf-H7Q5-YwkbuNbpSX5cV2OIn/edit#slide=id.p1',
+    youtubeUrl: 'https://youtu.be/HD9CqazA3rc?si=LKWOgmm2LcNWRSkV'
+  },
+  {
+    year: '2023',
+    path: 'Tindak Lanjut BPK & MonSAKTI',
+    source: 'Materi Sosialisasi',
+    title: 'Pendampingan Tindak Lanjut Temuan BPK RI (terkait Aset) atas LKKL Tahun 2023 Audited',
+    desc: 'Sosialisasi tentang tindak lanjut atas temuan BPK RI terkait Aset atas LKKL Tahun 2023 Audited',
+    driveUrl: 'https://drive.google.com/drive/folders/1elb0sdpPwIwgwUn2f3ithExQWURYGcDV',
+    youtubeUrl: 'https://youtu.be/TncvdEDHeWg?si=FWvsffR3F2XLIAuq'
+  },
+  {
+    year: '2023',
+    path: 'Penyusunan & Telaah LKKL',
+    source: 'Materi Sosialisasi',
+    title: 'Telaah Laporan Keuangan K/L',
+    desc: 'Sosialisasi terkait Telaah Laporan Keuangan Pemerintah Pusat pada tanggal 20 Desember 2023',
+    driveUrl: 'https://drive.google.com/drive/folders/1elb0sdpPwIwgwUn2f3ithExQWURYGcDV',
+    youtubeUrl: 'https://youtu.be/TncvdEDHeWg?si=FWvsffR3F2XLIAuq'
+  },
+  {
+    year: '2023',
+    path: 'Tindak Lanjut BPK & MonSAKTI',
+    source: 'Materi Sosialisasi',
+    title: 'Pendampingan Penyelesaian TDK dan To Do List',
+    desc: 'Sosialisasi terkait Penyelesaian TDK dan To Do List MonSAKTI pada tanggal 13 Desember 2023',
+    driveUrl: 'https://docs.google.com/presentation/d/15YuZ4Bv8d4X1zM5bqshs0FWYFgVTQCgq/edit',
+    youtubeUrl: 'https://youtu.be/fIxecVi9154?si=kLwWqGbMS-F88XPO'
+  },
+  {
+    year: '2023',
+    path: 'Operasional SAKTI & RPATA',
+    source: 'Materi Sosialisasi',
+    title: 'Petunjuk Teknis RPATA',
+    desc: 'Sosialisasi terkait Petunjuk Teknis Rekening Penampungan Akhir Tahun anggaran (RPATA) pada tanggal 6 Desember 2023',
+    driveUrl: 'https://docs.google.com/presentation/d/1kZe0PkogxCrsEnuGGVIA-HimOm84z__B/edit#slide=id.p11',
+    youtubeUrl: 'https://youtu.be/tn2nYoyQ6as?si=d5y0Q8J2Iz9WVUg9'
+  },
+  {
+    year: '2023',
+    path: 'Operasional SAKTI & RPATA',
+    source: 'Materi Sosialisasi',
+    title: 'Modul Bendahara SAKTI',
+    desc: 'Sosialisasi terkait modul bendahara aplikasi sakti pada tanggal 29 November 2023',
+    driveUrl: 'https://drive.google.com/drive/folders/1n9d7ofbxTofe6xaMmhM5-NgBh0EVyzcP',
+    youtubeUrl: 'https://youtu.be/5RNt_kvYsjg?si=aOc7SOk6lfUzXPpj'
+  },
+  {
+    year: '2023',
+    path: 'Operasional SAKTI & RPATA',
+    source: 'Materi Sosialisasi',
+    title: 'Penatausahaan BMN',
+    desc: 'Sosialisasi Penatausahaan/pengelolaan BMN pada tanggal 22 November 2023',
+    driveUrl: '',
+    youtubeUrl: 'https://youtu.be/xYSiQ9DGS1c?si=Mwlwk2D4KJFhhZDe'
+  },
+  {
+    year: '2023',
+    path: 'Operasional SAKTI & RPATA',
+    source: 'Materi Sosialisasi',
+    title: 'Petunjuk Teknis Akuntansi Rekening Penampungan Akhir Tahun',
+    desc: 'Sosialisasi Petunjuk Teknis Akuntansi Rekening Penampungan Akhir Tahun Anggaran tanggal 8 November 2023',
+    driveUrl: 'https://drive.google.com/drive/folders/1LghkGqosv7yjI2lmXXnMcG4rZ3_HlcVC',
+    youtubeUrl: 'https://youtu.be/tn2nYoyQ6as?si=TnHzf6BYrLF26VuU'
+  },
+  {
+    year: '2023',
+    path: 'Operasional SAKTI & RPATA',
+    source: 'Materi Sosialisasi',
+    title: 'Petunjuk Teknis Akuntansi Aset Tetap',
+    desc: 'Sosialisasi Petunjuk Teknis Akuntansi Aset Tetap tanggal 1 November 2023',
+    driveUrl: '',
+    youtubeUrl: 'https://www.youtube.com/live/cBuX71AM0-w?si=olDdnrbqGS6pWyjf'
+  },
+  {
+    year: '2023',
+    path: 'Penyusunan & Telaah LKKL',
+    source: 'Materi Sosialisasi',
+    title: 'Belanja Bantuan Pemerintah',
+    desc: 'Sosialisasi Belanja Bantuan Pemerintah tanggal 27 Oktober 2023',
+    driveUrl: 'https://docs.google.com/presentation/d/1AC6kczKzXCgEXihhHzlVGP1dXHuStEDF/edit',
+    youtubeUrl: 'https://www.youtube.com/live/cBuX71AM0-w?si=olDdnrbqGS6pWyjf'
+  },
+  {
+    year: '2023',
+    path: 'Penyusunan & Telaah LKKL',
+    source: 'Materi Sosialisasi',
+    title: 'Perdirjen Perbendaharaan Per-8/PB/2023',
+    desc: 'Sosialisasi Peraturan Direktur Jenderal Perbendaharaan Nomor Per-8/PB/2023 tanggal 4 Oktober 2023',
+    driveUrl: 'https://docs.google.com/presentation/d/1SzlG2vMv2DyQdfKIq5eWnlt9vZUKHjhQ/edit?slide=id.p1#slide=id.p1',
+    youtubeUrl: 'https://www.youtube.com/live/cBuX71AM0-w?si=olDdnrbqGS6pWyjf'
+  },
+  {
+    year: '2023',
+    path: 'Penyusunan & Telaah LKKL',
+    source: 'Materi Sosialisasi',
+    title: 'Penerapan, Penilaian, dan Reviu PIPK',
+    desc: 'Bimbingan Sistem Akuntansi dan Pelaporan Keuangan pada tanggal 29 Agustus 2023 dengan topik "Penerapan, Penilaian, dan Reviu PIPK"',
+    driveUrl: 'https://docs.google.com/presentation/d/1oiUwo8YOt0IW17avWWE3uaQGw7AvA92v/edit?usp=sharing&ouid=104651751082194325660&rtpof=true&sd=true',
+    youtubeUrl: 'https://youtu.be/roOXvSzmO0A?si=19UjUYjDYWxHdUdQ'
+  },
+  {
+    year: '2023',
+    path: 'Operasional SAKTI & RPATA',
+    source: 'Bimtek Dit. APK',
+    title: 'Pengelolaan Piutang',
+    desc: 'Bimbingan Sistem Akuntansi dan Pelaporan Keuangan pada tanggal 23 Agustus 2023 dengan topik "Pengelolaan Piutang"',
+    driveUrl: 'https://docs.google.com/presentation/d/128Khk_2WQrL1P5aFAyPeJSqfYJ3BlHzo/edit',
+    youtubeUrl: 'https://youtu.be/roOXvSzmO0A?si=rxNaclOudSjsKHfH'
+  },
+  {
+    year: '2023',
+    path: 'Penyusunan & Telaah LKKL',
+    source: 'Bimtek Akuntansi',
+    title: 'Akuntansi Hibah',
+    desc: 'Bimbingan Sistem Akuntansi dan Pelaporan Keuangan pada tanggal 9 Agustus 2023 dengan topik "Akuntansi Hibah"',
+    driveUrl: 'https://docs.google.com/presentation/d/1iqw7ONW7Hr3t0atYXMFb9CmivoWyq6lV/edit',
+    youtubeUrl: 'https://youtu.be/roOXvSzmO0A?si=KfAfUkI0Sl68RiAD'
+  },
+  {
+    year: '2023',
+    path: 'Penyusunan & Telaah LKKL',
+    source: 'Bimtek Akuntansi',
+    title: 'Telaah dan Analisis Laporan Keuangan BLU',
+    desc: 'Bimbingan Sistem Akuntansi dan Pelaporan Keuangan pada tanggal 2 Agustus 2023 dengan topik "Telaah dan Analisis LK BLU"',
+    driveUrl: 'https://docs.google.com/presentation/d/128Khk_2WQrL1P5aFAyPeJSqfYJ3BlHzo/edit',
+    youtubeUrl: 'https://drive.google.com/file/d/1EBRjVhRqejpNbMKFXNX7mjRaSz2QvwST/view'
+  },
+  {
+    year: '2023',
+    path: 'Penyusunan & Telaah LKKL',
+    source: 'Bimtek Akuntansi',
+    title: 'Penyuluhan SAI',
+    desc: 'Bimbingan Sistem Akuntansi dan Pelaporan Keuangan pada tanggal 26 Juli 2023 dengan topik "Penyuluhan SAI"',
+    driveUrl: 'https://drive.google.com/drive/folders/1Qd7z3oe5oI_gvG6TWACjsvpv8KapkMgK',
+    youtubeUrl: 'https://youtu.be/4joflN66HgE?si=kwZg2Xz-qqlVw56T'
+  },
+  {
+    year: '2023',
+    path: 'Tindak Lanjut BPK & MonSAKTI',
+    source: 'Bimtek Akuntansi',
+    title: 'Monitoring TDK',
+    desc: 'Bimbingan Sistem Akuntansi dan Pelaporan Keuangan pada tanggal 6 Juli 2023 dengan topik "MONITORING TDK"',
+    driveUrl: '',
+    youtubeUrl: 'https://www.youtube.com/watch?v=3kN4DYdoce4'
+  },
+  {
+    year: '2023',
+    path: 'Penyusunan & Telaah LKKL',
+    source: 'Bimtek Akuntansi',
+    title: 'Kebijakan Akuntansi Berbasis Akrual',
+    desc: 'Bimbingan Sistem Akuntansi dan Pelaporan Keuangan pada tanggal 12 Juli 2023 dengan topik "Kebijakan Akuntansi Akrual"',
+    driveUrl: 'https://drive.google.com/file/d/1hZLsxnP6noGhFHcbeW0v8UawQiX5CWE9/view',
+    youtubeUrl: 'https://youtu.be/gx97gjDM5k4?si=WsIIK1B2wBAofjAN'
+  },
   {
     year: '2023',
     path: 'Operasional SAKTI & RPATA',
@@ -628,8 +844,24 @@ const AKADEMI_ITEMS = [
     ],
     youtubeUrl: 'https://youtu.be/ejnnFWbVGyM?si=gnuYyU8kkKYqiRml'
   },
-  { year: '2023', path: 'Penyusunan & Telaah LKKL', source: 'Materi Sosialisasi', title: 'Kupas Tuntas Properti Investasi', desc: 'Bimbingan Sistem Akuntansi dan Pelaporan Keuangan pada tanggal 10 Juni 2023 dengan topik "Properti Investasi"', driveUrl: 'https://drive.google.com/drive/folders/1A9I0nl5jL4UR89ppRLP6MPntjcJhTcu2', youtubeUrl: 'https://youtu.be/ZJ8NKSb4HT4?si=v_TnwHGUARGfaCAI' },
-  { year: '2023', path: 'Tindak Lanjut BPK & MonSAKTI', source: 'Materi Sosialisasi', title: 'Pelaksanaan Rekonsiliasi Tahun 2023', desc: 'Bimbingan Sistem Akuntansi dan Pelaporan Keuangan pada tanggal 31 Mei 2023 dengan topik "Sosialisasi Pelaksanaan Rekonsiliasi Tahun 2023 dan PMK Nomor 232/PMK.05/2022"', driveUrl: 'https://drive.google.com/drive/folders/1okkqDdk5I7aHLXNcPnSQUeEqRDF_TYhu', youtubeUrl: 'https://youtu.be/Xrk5GQHeKiE?si=v6U7i5s2vp4szWTu' }
+  {
+    year: '2023',
+    path: 'Penyusunan & Telaah LKKL',
+    source: 'Materi Sosialisasi',
+    title: 'Kupas Tuntas Properti Investasi',
+    desc: 'Bimbingan Sistem Akuntansi dan Pelaporan Keuangan pada tanggal 10 Juni 2023 dengan topik "Properti Investasi"',
+    driveUrl: 'https://drive.google.com/drive/folders/1A9I0nl5jL4UR89ppRLP6MPntjcJhTcu2',
+    youtubeUrl: 'https://youtu.be/ZJ8NKSb4HT4?si=v_TnwHGUARGfaCAI'
+  },
+  {
+    year: '2023',
+    path: 'Tindak Lanjut BPK & MonSAKTI',
+    source: 'Materi Sosialisasi',
+    title: 'Pelaksanaan Rekonsiliasi Tahun 2023',
+    desc: 'Bimbingan Sistem Akuntansi dan Pelaporan Keuangan pada tanggal 31 Mei 2023 dengan topik "Sosialisasi Pelaksanaan Rekonsiliasi Tahun 2023 dan PMK Nomor 232/PMK.05/2022"',
+    driveUrl: 'https://drive.google.com/drive/folders/1okkqDdk5I7aHLXNcPnSQUeEqRDF_TYhu',
+    youtubeUrl: 'https://youtu.be/Xrk5GQHeKiE?si=v6U7i5s2vp4szWTu'
+  }
 ];
 
 const BAS_ACCOUNTS = [
@@ -697,10 +929,38 @@ const CHECKLIST_STEPS = [
 ];
 
 const KAJIAN_CARDS = [
-  { badge: 'Analisis Tematik • Semester II 2025', title: 'Kajian Tematik Bidang PAPK Semester II Tahun 2025', desc: 'Kajian mendalam pengelolaan dan kualitas penyajian piutang PBB-P2 pada Neraca Pemerintah Daerah di Provinsi Lampung.', docId: 'kajian-sem2-2025' },
-  { badge: 'Analisis Tematik • Semester I 2025', title: 'Kajian Tematik Bidang PAPK Semester I Tahun 2025', desc: 'Analisis kualitas pelaporan keuangan dan isu strategis akuntansi pemerintah di wilayah Provinsi Lampung periode Semester I 2025.', docId: 'kajian-sem2-2025' },
-  { badge: 'Analisis Tematik • Semester II 2024', title: 'Kajian Tematik Bidang PAPK Semester II Tahun 2024', desc: 'Evaluasi tematik kinerja pelaporan keuangan instansi dan sinergi fiskal regional Semester II 2024.', docId: 'kajian-sem2-2025' },
-  { badge: 'Analisis Tematik • Semester I 2024', title: 'Kajian Tematik Bidang PAPK Semester I Tahun 2024', desc: 'Tinjauan tematik implementasi kebijakan akuntansi pemerintah dan pembinaan Satker Semester I 2024.', docId: 'kajian-sem2-2025' }
+  {
+    badge: 'Analisis Tematik • Semester I 2024',
+    title: 'Analisis Tematik Semester I 2024',
+    desc: 'Belanja Modal (Bagan Akun Kelompok 52), Aset Tetap (Bagan Akun Kelompok 13), dan Anomali Penurunan Nilai Aset Tetap serta Pengungkapannya pada Laporan Keuangan Pemda Provinsi Lampung (2017–2023).',
+    coverUrl: 'https://dialekpapklampung.github.io/dialek-lampung-blok/Analis Tematik Semester I 2024.PNG',
+    docId: 'kajian-sem1-2024',
+    driveUrl: 'https://drive.google.com/file/d/1q7ysahkrAq9owr3d56-oruDwTqqcEgc2/view'
+  },
+  {
+    badge: 'Analisis Tematik • Semester II 2024',
+    title: 'Analisis Tematik Semester II 2024',
+    desc: 'Asas Legalitas Peraturan Daerah dalam Pengelolaan Keuangan Daerah, Rasio Kemandirian, dan Kecukupan Kas di Pemerintah Daerah Lingkup Provinsi Lampung.',
+    coverUrl: 'https://dialekpapklampung.github.io/dialek-lampung-blok/Analis Tematik Semester II 2024.PNG',
+    docId: 'kajian-sem2-2024',
+    driveUrl: 'https://drive.google.com/file/d/115WxUjNxJ-UHCimxQwmoz7nJpHPXMMg6/view'
+  },
+  {
+    badge: 'Analisis Tematik • Semester I 2025',
+    title: 'Analisis Tematik Semester I 2025',
+    desc: 'Pola Penggunaan Dana Transfer ke Daerah dari Arus Kas Keluar Aktivitas Operasi, Investasi, dan Pendanaan atau Pembiayaan terhadap Pengentasan Kemiskinan dan Pengangguran di Pemda Lingkup Provinsi Lampung (2017–2024).',
+    coverUrl: 'https://dialekpapklampung.github.io/dialek-lampung-blok/Analis Tematik Semester I 2025.PNG',
+    docId: 'kajian-sem1-2025',
+    driveUrl: 'https://drive.google.com/file/d/1tCA6z-xdoK-5Sv-Cuoun5a2mKK2vWQav/view'
+  },
+  {
+    badge: 'Analisis Tematik • Semester II 2025',
+    title: 'Analisis Tematik Semester II 2025',
+    desc: 'Lima Asas Administrasi Pajak Daerah untuk Manajemen dan Akuntansi Piutang PBB-P2 di Pemerintah Daerah Lingkup Provinsi Lampung.',
+    coverUrl: 'https://dialekpapklampung.github.io/dialek-lampung-blok/Analis Tematik Semester II 2025.PNG',
+    docId: 'kajian-sem2-2025',
+    driveUrl: 'https://drive.google.com/file/d/1uC-VamEYiTcQ-qwKXGG0X-W1FhvhzmY7/view'
+  }
 ];
 
 const RPID_REPORTS_2025 = [
@@ -751,6 +1011,217 @@ const FAQ_ITEMS = [
   }
 ];
 
+const MOU_PEMDA_LIST = [
+  { name: 'PROVINSI LAMPUNG', logo: 'https://dialekpapklampung.github.io/dialek-lampung-blok/Lampung.png', resumeUrl: 'https://drive.google.com/file/d/1q7uu12R7lTCgguIwZIfBaHv1sNJ7m6t7/view', profilUrl: 'URL_ASLI_PROFIL_PROVINSI_LAMPUNG', monitoringUrl: 'URL_ASLI_MONITORING_PROVINSI_LAMPUNG' },
+  { name: 'KOTA BANDAR LAMPUNG', logo: 'https://dialekpapklampung.github.io/dialek-lampung-blok/Bandar Lampung.png', resumeUrl: 'https://drive.google.com/file/d/1EpVdHkSv_8W7-mvog11-UAyBK1T_4TMC/view', profilUrl: 'URL_ASLI_PROFIL_BANDAR_LAMPUNG', monitoringUrl: 'URL_ASLI_MONITORING_BANDAR_LAMPUNG' },
+  { name: 'KOTA METRO', logo: 'https://dialekpapklampung.github.io/dialek-lampung-blok/Metro.png', resumeUrl: 'https://drive.google.com/file/d/1Tedk6ofHlwsP1CeuQm0j4Z3ypw3BcqsB/view', profilUrl: 'URL_ASLI_PROFIL_KOTA_METRO', monitoringUrl: 'URL_ASLI_MONITORING_KOTA_METRO' },
+  { name: 'KABUPATEN LAMPUNG BARAT', logo: 'https://dialekpapklampung.github.io/dialek-lampung-blok/Lampung Barat.jpg', resumeUrl: 'https://drive.google.com/file/d/1NWKxm4MVAod8eekIX7k_UP_59tKG4727/view', profilUrl: 'https://drive.google.com/file/d/19JjxI63sttVuGaW29AmHbor6n3NA1Cp5/view', monitoringUrl: 'URL_ASLI_MONITORING_LAMPUNG_BARAT' },
+  { name: 'KABUPATEN LAMPUNG SELATAN', logo: 'https://dialekpapklampung.github.io/dialek-lampung-blok/Lampung Selatan.jpg', resumeUrl: 'https://drive.google.com/file/d/19eJcQitOG_k9x2JTMokOBukYVUXWIhYh/view', profilUrl: 'https://drive.google.com/file/d/1EOTNthFJswb6aHE8YDB_pjzW9dfmSl4a/view', monitoringUrl: 'URL_ASLI_MONITORING_LAMPUNG_SELATAN' },
+  { name: 'KABUPATEN LAMPUNG TENGAH', logo: 'https://dialekpapklampung.github.io/dialek-lampung-blok/Lampung Tengah.png', resumeUrl: 'https://drive.google.com/file/d/1IYgu7G3cSUxydqbZ7yj5Fzuys5vHS-Zi/view', profilUrl: 'https://drive.google.com/file/d/1YhZmLBs4RUcBOgy1XzND7k5fcr7QCNLQ/view', monitoringUrl: 'URL_ASLI_MONITORING_LAMPUNG' },
+  { name: 'KABUPATEN LAMPUNG TIMUR', logo: 'https://dialekpapklampung.github.io/dialek-lampung-blok/Lampung Timur.jpg', resumeUrl: 'https://drive.google.com/file/d/1IYgu7G3cSUxydqbZ7yj5Fzuys5vHS-Zi/view', profilUrl: 'https://drive.google.com/file/d/1ZW5CwzcvH9_KTA1Xyzbqz4OhCceV_KWP/view', monitoringUrl: 'URL_ASLI_MONITORING_LAMPUNG_TIMUR' },
+  { name: 'KABUPATEN LAMPUNG UTARA', logo: 'https://dialekpapklampung.github.io/dialek-lampung-blok/Lampung.png', resumeUrl: 'https://drive.google.com/file/d/1pXt2cvuszBkWBBPoKWMCAWCwIsNQE9Tk/view', profilUrl: 'https://drive.google.com/file/d/18L9LCPF-2UoPq5_JG0tukwHmt3vCMdlo/view', monitoringUrl: 'URL_ASLI_MONITORING_LAMPUNG_UTARA' },
+  { name: 'KABUPATEN MESUJI', logo: 'https://dialekpapklampung.github.io/dialek-lampung-blok/Mesuji.jpg', resumeUrl: 'https://drive.google.com/file/d/15mc_VoCSJc08nRFR6ZWGv69DH0U_JWTt/view', profilUrl: 'https://drive.google.com/file/d/1HtEnRiMpNljinaHIx6f2KmncEXkz-wJg/view', monitoringUrl: 'URL_ASLI_MONITORING_MESUJI' },
+  { name: 'KABUPATEN PESAWARAN', logo: 'https://dialekpapklampung.github.io/dialek-lampung-blok/Pesawaran.png', resumeUrl: 'https://drive.google.com/file/d/1-ZEh-cjEXLavGzK5DkgDlSutn2zvJ-xF/view', profilUrl: 'https://drive.google.com/file/d/18P-_8FZwDaP3akUDOYcFo9Dy4OWflTHY/view', monitoringUrl: 'URL_ASLI_MONITORING_PESAWARAN' },
+  { name: 'KABUPATEN PESISIR BARAT', logo: 'https://dialekpapklampung.github.io/dialek-lampung-blok/Pesisir Barat.png', resumeUrl: 'https://drive.google.com/file/d/12wzCmAqic1LFOp--zyAiMzoura-gjLlM/view', profilUrl: 'https://drive.google.com/file/d/10BeSZPHU2g4Mk53d5ikg7re-pZPA3Zle/view', monitoringUrl: 'URL_ASLI_MONITORING_PESISIR_BARAT' },
+  { name: 'KABUPATEN PRINGSEWU', logo: 'https://dialekpapklampung.github.io/dialek-lampung-blok/Pringsewu.png', resumeUrl: 'https://drive.google.com/file/d/1x-IFCmOhV78ZC1Da9vTGsBvcitWmhNnb/view', profilUrl: 'https://drive.google.com/file/d/1xL9v9ykjzf8fRNiIHq_eJXzseNuTRevv/view', monitoringUrl: 'URL_ASLI_MONITORING_PRINGSEWU' },
+  { name: 'KABUPATEN TANGGAMUS', logo: 'https://dialekpapklampung.github.io/dialek-lampung-blok/Tanggamus.png', resumeUrl: 'https://drive.google.com/file/d/1Cl0FlcT2CNnRzkjkZGuTzMj98661m7x-/view', profilUrl: 'https://drive.google.com/file/d/1PBeVZSQ9w2XaqFq6Ld9U1iTLoYrBPoKB/view', monitoringUrl: 'URL_ASLI_MONITORING_TANGGAMUS' },
+  { name: 'KABUPATEN TULANG BAWANG', logo: 'https://dialekpapklampung.github.io/dialek-lampung-blok/Tulang Bawang.png', resumeUrl: 'https://drive.google.com/file/d/1GRnK5P2VlXSN4R6LggF_YvYgCvhrSvZC/view', profilUrl: 'https://drive.google.com/file/d/1cLubMrB99TEunqJpoI53bVKJSkBvs-h8/view', monitoringUrl: 'URL_ASLI_MONITORING_TULANG_BAWANG' },
+  { name: 'KABUPATEN TULANG BAWANG BARAT', logo: 'https://dialekpapklampung.github.io/dialek-lampung-blok/Tulang Bawang barat.png', resumeUrl: 'https://drive.google.com/file/d/1cocrh097R6zscFLroQaMlbldmyk0YAom/view', profilUrl: 'URL_ASLI_PROFIL_TULANG_BAWANG_BARAT', monitoringUrl: 'URL_ASLI_MONITORING_TULANG_BAWANG_BARAT' },
+  { name: 'KABUPATEN WAY KANAN', logo: 'https://dialekpapklampung.github.io/dialek-lampung-blok/Way Kanan.png', resumeUrl: 'https://drive.google.com/file/d/1ncIDtKUy0XPW05dW-BDWkG8V1-H-C0nO/view', profilUrl: 'URL_ASLI_PROFIL_WAY_KANAN', monitoringUrl: 'URL_ASLI_MONITORING_WAY_KANAN' }
+];
+
+const MATERI_PEMBINAAN_APK_LIST = [
+  { seri: "Sesi #17", judul: " Pembinaan Online Juli 2025-PSAP 15 Peristiwa Setelah Tanggal Pelaporan", ringkasan: "Ringkasan singkat topik atau pokok bahasan sesi pembinaan ke-17.", url: "https://drive.google.com/file/d/1msoRiqCf0cXXKR4ERaD_CaHavVpWasYr/view?usp=sharing" },
+  { seri: "Sesi #16", judul: "Pembinaan Online Juni 2025-PSAP 14 Aset Tak Berwujud", ringkasan: "Ringkasan singkat topik atau pokok bahasan sesi pembinaan ke-16.", url: "https://drive.google.com/file/d/1sapV8Y09-WiRo8s7JTdJf9brKbHf5Pb_/view?usp=sharing" },
+  { seri: "Sesi #15", judul: "Pembinaan Online Mei 2025-PSAP 13 Penyajian LK BLU", ringkasan: "Ringkasan singkat topik atau pokok bahasan sesi pembinaan ke-15.", url: "https://drive.google.com/file/d/1TIioXVTa0GPyiqIqhpQ2UjUIksI7YfI1/view" },
+  { seri: "Sesi #14", judul: "Pembinaan Online April 2025-PSAP 19 Pengaturan Bersama ", ringkasan: "Ringkasan singkat topik atau pokok bahasan sesi pembinaan ke-14.", url: "https://drive.google.com/file/d/1zXIwjNvMrFV75sOnV6oc4rlQPgorykJ5/view" },
+  { seri: "Sesi #13", judul: " Pembinaan Online Maret 2025-PSAP 18 Pendapatan dari Transaksi Nonpertukaran", ringkasan: "Ringkasan singkat topik atau pokok bahasan sesi pembinaan ke-13.", url: "https://drive.google.com/file/d/1rn3nvsqb81HDKYtt0kzpGBjsj-A2e8Mt/view" },
+  { seri: "Sesi #12", judul: "Pembinaan Online PSAP 11-LK Konsolidasian", ringkasan: "Ringkasan singkat topik atau pokok bahasan sesi pembinaan ke-12.", url: "https://drive.google.com/file/d/1X-_F2EBHxdOSFCgnKzlRQ0sXAIxaVWTL/view" },
+  { seri: "Sesi #11", judul: "Pembinaan Online-PSAP 10 Koreksi Kesalahan ", ringkasan: "Ringkasan singkat topik atau pokok bahasan sesi pembinaan ke-11.", url: "https://drive.google.com/file/d/1-8tPBFQOEInqF6JBVFWbCsh2D2g6TdSJ/view" },
+  { seri: "Sesi #10", judul: " Bultek 16 Akuntansi Piutang Berbasis Akrual", ringkasan: "Ringkasan singkat topik atau pokok bahasan sesi pembinaan ke-10.", url: "http://drive.google.com/file/d/1p4MCoqCbvcc1jD-UZptRlF7kenOzp76x/view?usp=sharing" },
+  { seri: "Sesi #09", judul: "Pembinaan Online-PSAP 08 Akuntansi Konstruksi Dalam Pengerjaan ", ringkasan: "Ringkasan singkat topik atau pokok bahasan sesi pembinaan ke-09.", url: "https://drive.google.com/file/d/1gTJJHscRNLGLXl9q79jIOdBDnJrfVngS/view" },
+  { seri: "Sesi #08", judul: "Pembinaan Online-PSAP 07 Akuntansi Aset Tetap", ringkasan: "Ringkasan singkat topik atau pokok bahasan sesi pembinaan ke-08.", url: "https://drive.google.com/file/d/1IOBgqf4VT1sAfiHJi_pPMQ4-Evla_haE/view" },
+  { seri: "Sesi #07", judul: " Pembinaan Online Juni 2024-PSAP 06 Akuntansi Investasi", ringkasan: "Ringkasan singkat topik atau pokok bahasan sesi pembinaan ke-07.", url: "https://drive.google.com/file/d/1-umIbPXPXDVdQX15gJbJR4VVsjrww2NN/view" },
+  { seri: "Sesi #06", judul: "Pembinaan Online Mei 2024-PSAP 05 Ak. Persediaan", ringkasan: "Ringkasan singkat topik atau pokok bahasan sesi pembinaan ke-06.", url: "https://drive.google.com/file/d/1OL9k1qUgLJXKrl9NKN5rbMHYt34NkON-/view" },
+  { seri: "Sesi #05", judul: "Pembinaan Online April 2024-PSAP 04 CALK", ringkasan: "Pembahasan ketentuan akuntansi dan pelaporan peristiwa setelah tanggal pelaporan.", url: "https://drive.google.com/file/d/1iPPBxHtlEyoVLDomA70b53ZeH-GkUbFJ/view?usp=sharing" },
+  { seri: "Sesi #04", judul: "Pembinaan Online Maret 2024-PSAP 03 LAK", ringkasan: "Ringkasan singkat topik atau pokok bahasan sesi pembinaan ke-04.", url: "https://drive.google.com/file/d/1RSEBYtTZkweNNPpUi7wGQtHgplgzP0P9/view" },
+  { seri: "Sesi #03", judul: " Pembinaan Online Februari 2024-PSAP 02 LRA, IPSAP 2&3", ringkasan: "Ringkasan singkat topik atau pokok bahasan sesi pembinaan ke-03.", url: "https://drive.google.com/file/d/1M7L0uviUAnzhgvp6PtKAPXhV1O1tiNkA/view?usp=sharing" },
+  { seri: "Sesi #02", judul: "Pembinaan Online 23 Januari 2024-PSAP 01 Penyajian LK ", ringkasan: "Ringkasan singkat topik atau pokok bahasan sesi pembinaan ke-02.", url: "https://drive.google.com/file/d/1_rzdAIRXT-UIZM_lLxr66eBFSPMI7c4J/view" },
+  { seri: "Sesi #01", judul: "Pembinaan Online 19 Desember 2023-PSAP 16", ringkasan: "Ringkasan singkat topik atau pokok bahasan sesi pembinaan ke-01", url: "https://drive.google.com/file/d/18upJuOu3RjdRqtJNvP9KY7LZhAlYFWas/view" }
+];
+
+const LOGO_KEBIJAKAN_BASE = 'https://dialekpapklampung.github.io/dialek-lampung-blok/';
+const LOGO_KEBIJAKAN_FALLBACK = `${LOGO_KEBIJAKAN_BASE}Lampung.png`;
+
+const KEBIJAKAN_PEMDA_LIST = [
+  { name: 'PROVINSI LAMPUNG', logo: `${LOGO_KEBIJAKAN_BASE}Lampung.png`, driveUrl: 'https://drive.google.com/file/d/1VKT3namhYw8qrilDONt5sse9U2cDQekc/view' },
+  { name: 'KOTA BANDAR LAMPUNG', logo: `${LOGO_KEBIJAKAN_BASE}Bandar Lampung.png`, driveUrl: 'https://drive.google.com/file/d/1MdcApdmRkpdXNeVwufJpaXK9QLA34MV5/view' },
+  { name: 'KOTA METRO', logo: `${LOGO_KEBIJAKAN_BASE}Metro.png`, driveUrl: 'https://drive.google.com/drive/u/2/folders/1dAuKjw6SfaYDKm-_k2lSN1wQAyHQHpnO' },
+  { name: 'KABUPATEN LAMPUNG BARAT', logo: `${LOGO_KEBIJAKAN_BASE}Lampung Barat.jpg`, driveUrl: 'https://drive.google.com/file/d/1sukEsmMtIP0X6nJYnCVP0Z_L8GE4u4sM/view' },
+  { name: 'KABUPATEN LAMPUNG SELATAN', logo: `${LOGO_KEBIJAKAN_BASE}Lampung Selatan.jpg`, driveUrl: 'https://drive.google.com/file/d/1aJbbuVHUdEMJL2A_9WeqZrsAuOyDlvAu/view' },
+  { name: 'KABUPATEN LAMPUNG TENGAH', logo: `${LOGO_KEBIJAKAN_BASE}Lampung Tengah.png`, driveUrl: 'https://drive.google.com/file/d/1VYgzdDG9LAuFlacne85RWEB0KSC39ijL/view' },
+  { name: 'KABUPATEN LAMPUNG TIMUR', logo: `${LOGO_KEBIJAKAN_BASE}Lampung Timur.jpg`, driveUrl: 'https://drive.google.com/drive/folders/11NVBqVgX33wQgFnqhP-aHR_9FYuEEszc?usp=drive_link' },
+  { name: 'KABUPATEN LAMPUNG UTARA', logo: `${LOGO_KEBIJAKAN_BASE}Lampung Utara.png`, driveUrl: 'https://drive.google.com/drive/u/2/folders/1S_z8q6HLaZDgfADMpWma2B9KlL5LWwkF' },
+  { name: 'KABUPATEN MESUJI', logo: `${LOGO_KEBIJAKAN_BASE}Mesuji.jpg`, driveUrl: 'https://drive.google.com/drive/u/2/folders/1yp9LWJqqFfWShEdCWRZX2ZSRH_r0x7XN' },
+  { name: 'KABUPATEN PESAWARAN', logo: `${LOGO_KEBIJAKAN_BASE}Pesawaran.png`, driveUrl: 'https://drive.google.com/file/d/1RTCjL3qGkIexvdeWKUr9sAYj5VgT9W_h/view?usp=drive_link' },
+  { name: 'KABUPATEN PESISIR BARAT', logo: `${LOGO_KEBIJAKAN_BASE}Pesisir Barat.png`, driveUrl: 'https://drive.google.com/file/d/1667I6sPjJyl4UrFRzXWRYipQnlSL-Gvb/view' },
+  { name: 'KABUPATEN PRINGSEWU', logo: `${LOGO_KEBIJAKAN_BASE}Pringsewu.png`, driveUrl: 'https://drive.google.com/file/d/16A6oUg25HN9_AnndGq1Ir6ydmhS1lJZI/view' },
+  { name: 'KABUPATEN TANGGAMUS', logo: `${LOGO_KEBIJAKAN_BASE}Tanggamus.png`, driveUrl: 'https://drive.google.com/drive/u/2/folders/1ITcZjxHoHO1z04bmPsPYLT1ZEeiEtdUo' },
+  { name: 'KABUPATEN TULANG BAWANG', logo: `${LOGO_KEBIJAKAN_BASE}Tulang Bawang.png`, driveUrl: 'https://drive.google.com/file/d/1YU35MIKgUfnf_RUB8rr2DbjtJ1iCSTdg/view' },
+  { name: 'KABUPATEN TULANG BAWANG BARAT', logo: `${LOGO_KEBIJAKAN_BASE}Tulang Bawang barat.png`, driveUrl: 'https://drive.google.com/file/d/1mCuLlnM128VvDTdV-HBveY3318x4GgSf/view' },
+  { name: 'KABUPATEN WAY KANAN', logo: `${LOGO_KEBIJAKAN_BASE}Way Kanan.png`, driveUrl: 'https://drive.google.com/file/d/1wbx7xa0P9G8m3pZzYEhVX165Svj444x_/view' }
+];
+
+const LOGO_LKPD_BASE = 'https://dialekpapklampung.github.io/dialek-lampung-blok/';
+const LOGO_LKPD_FALLBACK = `${LOGO_LKPD_BASE}Lampung.png`;
+
+const LKPD_PEMDA_LIST = [
+  { name: 'PROVINSI LAMPUNG', logo: `${LOGO_LKPD_BASE}Lampung.png`, driveUrl: '' },
+  { name: 'KOTA BANDAR LAMPUNG', logo: `${LOGO_LKPD_BASE}Bandar Lampung.png`, driveUrl: '' },
+  { name: 'KOTA METRO', logo: `${LOGO_LKPD_BASE}Metro.png`, driveUrl: '' },
+  { name: 'KABUPATEN LAMPUNG BARAT', logo: `${LOGO_LKPD_BASE}Lampung Barat.jpg`, driveUrl: '' },
+  { name: 'KABUPATEN LAMPUNG SELATAN', logo: `${LOGO_LKPD_BASE}Lampung Selatan.jpg`, driveUrl: '' },
+  { name: 'KABUPATEN LAMPUNG TENGAH', logo: `${LOGO_LKPD_BASE}Lampung Tengah.png`, driveUrl: '' },
+  { name: 'KABUPATEN LAMPUNG TIMUR', logo: `${LOGO_LKPD_BASE}Lampung Timur.jpg`, driveUrl: '' },
+  { name: 'KABUPATEN LAMPUNG UTARA', logo: `${LOGO_LKPD_BASE}Lampung Utara.png`, driveUrl: '' },
+  { name: 'KABUPATEN MESUJI', logo: `${LOGO_LKPD_BASE}Mesuji.jpg`, driveUrl: '' },
+  { name: 'KABUPATEN PESAWARAN', logo: `${LOGO_LKPD_BASE}Pesawaran.png`, driveUrl: '' },
+  { name: 'KABUPATEN PESISIR BARAT', logo: `${LOGO_LKPD_BASE}Pesisir Barat.png`, driveUrl: '' },
+  { name: 'KABUPATEN PRINGSEWU', logo: `${LOGO_LKPD_BASE}Pringsewu.png`, driveUrl: '' },
+  { name: 'KABUPATEN TANGGAMUS', logo: `${LOGO_LKPD_BASE}Tanggamus.png`, driveUrl: '' },
+  { name: 'KABUPATEN TULANG BAWANG', logo: `${LOGO_LKPD_BASE}Tulang Bawang.png`, driveUrl: '' },
+  { name: 'KABUPATEN TULANG BAWANG BARAT', logo: `${LOGO_LKPD_BASE}Tulang Bawang barat.png`, driveUrl: '' },
+  { name: 'KABUPATEN WAY KANAN', logo: `${LOGO_LKPD_BASE}Way Kanan.png`, driveUrl: '' }
+];
+
+const VC_BASE_COUNT = 330;
+const VC_STORAGE_KEY = 'dialek_lampung_visitor_counter_v2';
+
+function renderVisitorCounterDisplay(count) {
+  const el = document.getElementById('vc-count-value');
+  if (!el) return;
+  const safeCount = Number.isFinite(Number(count)) ? Math.max(0, Number(count)) : VC_BASE_COUNT;
+  el.textContent = String(safeCount);
+}
+
+function initVisitorCounter() {
+  const externalSlot = document.getElementById('fvc-external-code');
+  if (externalSlot && externalSlot.children.length > 0) {
+    return;
+  }
+
+  let currentCount = VC_BASE_COUNT;
+  try {
+    const saved = localStorage.getItem(VC_STORAGE_KEY);
+    if (saved !== null) {
+      const parsed = parseInt(saved, 10);
+      if (!Number.isNaN(parsed)) {
+        currentCount = parsed + 1;
+      }
+    } else {
+      currentCount = VC_BASE_COUNT + 1;
+    }
+    localStorage.setItem(VC_STORAGE_KEY, String(currentCount));
+  } catch (err) {
+    currentCount = VC_BASE_COUNT;
+  }
+
+  renderVisitorCounterDisplay(currentCount);
+}
+
+// --------------------------------------------------------------------------
+// 2. NAVIGATION & STATE MANAGEMENT
+// --------------------------------------------------------------------------
+let currentPillar = 'beranda';
+let currentSubTabs = {
+  regulasi: 'sap',
+  panduan: 'juknis',
+  publikasi: 'kajian'
+};
+let homeCategoryFilter = 'all';
+let sapCategoryFilter = 'all';
+let peraturanTypeFilter = 'all';
+let saktiModuleFilter = 'all';
+let akademiPathFilter = 'all';
+let surveyRating = 0;
+
+function navigateTo(pillar, subtab = null) {
+  currentPillar = pillar;
+
+  document.querySelectorAll('.pillar-view').forEach(el => {
+    el.classList.add('hidden');
+  });
+  const targetSection = document.getElementById(`view-${pillar}`);
+  if (targetSection) {
+    targetSection.classList.remove('hidden');
+  }
+
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    const isActive = btn.getAttribute('data-nav') === pillar;
+    btn.setAttribute('aria-current', isActive ? 'page' : 'false');
+    if (isActive) {
+      btn.className = 'nav-btn px-3.5 py-2.5 rounded-xl text-sm font-bold bg-tapis-gold text-tapis-navy shadow-sm transition touch-target flex items-center gap-1.5';
+    } else {
+      btn.className = 'nav-btn px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-white/10 hover:text-white transition touch-target flex items-center gap-1.5';
+    }
+  });
+
+  document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+    const isActive = btn.getAttribute('data-nav-mobile') === pillar;
+    if (isActive) {
+      btn.className = 'mobile-nav-btn w-full text-left px-4 py-3 rounded-xl font-bold text-sm flex items-center gap-3 touch-target bg-tapis-blue text-white';
+    } else {
+      btn.className = 'mobile-nav-btn w-full text-left px-4 py-3 rounded-xl font-semibold text-sm flex items-center gap-3 touch-target text-slate-200 hover:bg-white/10';
+    }
+  });
+
+  if (['regulasi', 'panduan', 'publikasi'].includes(pillar)) {
+    const targetSub = subtab || currentSubTabs[pillar];
+    switchSubTab(pillar, targetSub);
+  }
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  lucide.createIcons();
+}
+
+function switchSubTab(pillar, subtab) {
+  currentSubTabs[pillar] = subtab;
+
+  const parentSection = document.getElementById(`view-${pillar}`);
+  if (!parentSection) return;
+
+  parentSection.querySelectorAll('.subtab-panel').forEach(panel => {
+    panel.classList.add('hidden');
+  });
+  const activePanel = document.getElementById(`subtab-${pillar}-${subtab}`);
+  if (activePanel) {
+    activePanel.classList.remove('hidden');
+  }
+
+  parentSection.querySelectorAll('.subtab-btn').forEach(btn => {
+    const isMatch = btn.getAttribute('data-subtab-btn') === `${pillar}-${subtab}`;
+    btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+    if (isMatch) {
+      btn.className = 'subtab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-tapis-navy text-white shadow-sm transition touch-target flex items-center gap-2';
+    } else {
+      btn.className = 'subtab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-tapis-slate hover:bg-slate-200 transition touch-target flex items-center gap-2';
+    }
+  });
+
+  lucide.createIcons();
+}
+
+function toggleMobileMenu(forceState = null) {
+  const drawer = document.getElementById('mobile-nav-drawer');
+  const btn = document.getElementById('btn-mobile-menu');
+  const willOpen = forceState !== null ? forceState : drawer.classList.contains('hidden');
+  drawer.classList.toggle('hidden', !willOpen);
+  btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+}
+
+// --------------------------------------------------------------------------
+// 3. RENDERERS FOR ALL PILLARS
+// --------------------------------------------------------------------------
 function getStatusBadgeHtml(status, tone) {
   const tones = {
     emerald: 'bg-emerald-50 text-emerald-700 border-emerald-200',
@@ -761,66 +1232,629 @@ function getStatusBadgeHtml(status, tone) {
   return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border ${tones[tone] || tones.blue}">${status}</span>`;
 }
 
-function setFontScale(px) {
-  document.documentElement.style.setProperty('--font-scale', `${px}px`);
-  ['sm', 'md', 'lg'].forEach(size => {
-    const btn = document.getElementById(`btn-font-${size}`);
-    if (!btn) return;
-    const isMatch = (size === 'sm' && px === 14) || (size === 'md' && px === 16) || (size === 'lg' && px === 18);
-    btn.className = isMatch
-      ? 'px-2 py-1 rounded text-xs font-bold bg-tapis-blue text-white transition min-h-[32px] min-w-[32px]'
-      : 'px-2 py-1 rounded text-xs font-semibold hover:bg-slate-700 text-slate-300 transition min-h-[32px] min-w-[32px]';
+function renderHomeUpdates() {
+  const container = document.getElementById('home-updates-list');
+  const filteredIds = HOME_UPDATE_IDS.filter(id => {
+    if (homeCategoryFilter === 'all') return true;
+    return DOCUMENTS_DB[id] && DOCUMENTS_DB[id].category === homeCategoryFilter;
   });
+
+  const badge = document.getElementById('home-doc-count-badge');
+  if (badge) {
+    badge.textContent = `${filteredIds.length} Dokumen Terverifikasi`;
+  }
+
+  container.innerHTML = filteredIds.map(id => {
+    const doc = DOCUMENTS_DB[id];
+    if (!doc) return '';
+    return `
+      <article class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-card hover:shadow-card-hover hover:border-tapis-blue/50 transition group">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-tapis-navy">${doc.category}</span>
+            <span class="font-mono text-xs text-tapis-slate">${doc.number}</span>
+          </div>
+          ${getStatusBadgeHtml(doc.status, doc.statusTone)}
+        </div>
+
+        <h3 class="font-display font-bold text-base sm:text-lg text-tapis-navy group-hover:text-tapis-blue transition leading-snug">
+          ${doc.title}
+        </h3>
+
+        <p class="text-sm text-tapis-slate mt-2 leading-relaxed line-clamp-2">
+          ${doc.summary}
+        </p>
+
+        <div class="mt-4 pt-3.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <span class="text-xs text-slate-500">Penerbit: <strong class="font-medium text-slate-700">${doc.issuer}</strong></span>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="openDocPreview('${doc.id}')" class="touch-target px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-tapis-blue text-tapis-blue hover:text-white font-semibold text-xs transition inline-flex items-center gap-1.5" aria-label="Pratinjau metadata ${doc.title}">
+              <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+              <span>Pratinjau Dokumen</span>
+            </button>
+            <a href="${doc.driveUrl}" target="_blank" rel="noopener noreferrer" class="touch-target px-3.5 py-2 rounded-xl border border-slate-300 hover:bg-slate-100 text-tapis-navy font-semibold text-xs transition inline-flex items-center gap-1.5" aria-label="Buka dokumen ${doc.title}">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              <span>Buka Tautan</span>
+            </a>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+
+  lucide.createIcons();
 }
 
-function toggleHighContrast() {
-  const html = document.documentElement;
-  const btn = document.getElementById('btn-contrast');
-  const active = html.classList.toggle('high-contrast');
-  if (btn) btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-  showToast(active ? 'Mode Kontras Tinggi diaktifkan.' : 'Mode warna standar dipulihkan.');
-}
-
-function copyText(text, successMessage = 'Teks berhasil disalin') {
-  try {
-    const textarea = document.createElement('textarea');
-    textarea.value = text;
-    textarea.style.position = 'fixed';
-    textarea.style.opacity = '0';
-    document.body.appendChild(textarea);
-    textarea.select();
-    document.execCommand('copy');
-    document.body.removeChild(textarea);
-    showToast(successMessage);
-  } catch (err) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(() => showToast(successMessage));
+function filterHomeUpdates(category) {
+  homeCategoryFilter = category;
+  document.querySelectorAll('.home-filter-pill').forEach(btn => {
+    const isSelected = btn.getAttribute('data-home-filter') === category;
+    if (isSelected) {
+      btn.className = 'home-filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-tapis-blue text-white shadow-sm transition touch-target';
+    } else {
+      btn.className = 'home-filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-tapis-slate border border-slate-200 hover:border-tapis-blue transition touch-target';
     }
+  });
+  renderHomeUpdates();
+}
+
+function filterSapCategory(category) {
+  sapCategoryFilter = category;
+  document.querySelectorAll('.sap-cat-btn').forEach(btn => {
+    const isActive = btn.getAttribute('data-sap-cat') === category;
+    btn.className = isActive
+      ? 'sap-cat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-tapis-blue text-white'
+      : 'sap-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-tapis-slate hover:bg-slate-200';
+  });
+  renderSapList();
+}
+
+function renderSapList() {
+  const query = (document.getElementById('search-sap-input')?.value || '').toLowerCase().trim();
+  const filtered = SAP_REPOSITORY_IDS.map(id => DOCUMENTS_DB[id]).filter(doc => {
+    if (!doc) return false;
+    const matchesCat = sapCategoryFilter === 'all' || doc.category === sapCategoryFilter;
+    const matchesQuery = !query
+      || doc.title.toLowerCase().includes(query)
+      || doc.number.toLowerCase().includes(query)
+      || doc.category.toLowerCase().includes(query)
+      || doc.summary.toLowerCase().includes(query);
+    return matchesCat && matchesQuery;
+  });
+
+  const grid = document.getElementById('sap-cards-grid');
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center border border-slate-200 text-tapis-slate">Tidak ditemukan standar akuntansi atau PTA untuk kata kunci "<strong>${query}</strong>".</div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(doc => `
+    <article class="bg-white rounded-2xl p-6 border border-slate-200 shadow-card hover:shadow-card-hover transition flex flex-col justify-between">
+      <div>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-blue-50 text-tapis-blue">${doc.number}</span>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-md bg-slate-100 text-tapis-navy">${doc.category}</span>
+          </div>
+          ${getStatusBadgeHtml(doc.status, doc.statusTone)}
+        </div>
+        <h3 class="font-display font-bold text-lg text-tapis-navy leading-snug">${doc.title}</h3>
+        <p class="text-sm text-tapis-slate mt-2 leading-relaxed">${doc.summary}</p>
+      </div>
+      <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+        <span class="text-xs text-slate-500">${doc.issuer}</span>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="openDocPreview('${doc.id}')" class="touch-target px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-tapis-blue text-tapis-blue hover:text-white font-semibold text-xs transition inline-flex items-center gap-1.5 shrink-0">
+            <i data-lucide="eye" class="w-3.5 h-3.5"></i> Pratinjau
+          </button>
+          <a href="${doc.driveUrl}" target="_blank" rel="noopener noreferrer" class="touch-target px-3.5 py-2 rounded-xl bg-tapis-navy hover:bg-tapis-blue text-white font-semibold text-xs transition inline-flex items-center gap-1.5 shrink-0">
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Unduh / Buka
+          </a>
+        </div>
+      </div>
+    </article>
+  `).join('');
+  lucide.createIcons();
+}
+
+function renderPeraturanList() {
+  const grid = document.getElementById('peraturan-list-grid');
+  const filtered = PERATURAN_ITEMS.filter(item => peraturanTypeFilter === 'all' || item.type === peraturanTypeFilter);
+  grid.innerHTML = filtered.map(item => `
+    <article class="bg-white rounded-2xl p-6 border border-slate-200 shadow-card flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-tapis-navy">${item.code}</span>
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">${item.status}</span>
+        </div>
+        <h3 class="font-display font-bold text-lg text-tapis-navy">${item.title}</h3>
+        <p class="text-sm text-tapis-slate mt-2 leading-relaxed">${item.desc}</p>
+      </div>
+      <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-end gap-2">
+        <button type="button" onclick="openDocPreview('${item.docId}')" class="touch-target px-4 py-2 rounded-xl bg-blue-50 hover:bg-tapis-blue text-tapis-blue hover:text-white font-semibold text-xs transition inline-flex items-center gap-1.5">
+          <i data-lucide="eye" class="w-3.5 h-3.5"></i> Pratinjau Dokumen
+        </button>
+        <a href="${item.driveUrl}" target="_blank" rel="noopener noreferrer" class="touch-target px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-100 text-tapis-navy font-semibold text-xs transition inline-flex items-center gap-1.5">
+          <i data-lucide="folder-open" class="w-3.5 h-3.5"></i> Buka Folder Drive
+        </a>
+      </div>
+    </article>
+  `).join('');
+  lucide.createIcons();
+}
+
+function filterPeraturan(type) {
+  peraturanTypeFilter = type;
+  document.querySelectorAll('.peraturan-filter-btn').forEach(btn => {
+    const active = btn.getAttribute('data-peraturan-filter') === type;
+    btn.className = active
+      ? 'peraturan-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-tapis-blue text-white touch-target'
+      : 'peraturan-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-tapis-slate border border-slate-200 touch-target';
+  });
+  renderPeraturanList();
+}
+
+function renderBukuHkpd() {
+  const grid = document.getElementById('buku-hkpd-grid');
+  grid.innerHTML = BUKU_HKPD_ITEMS.map(book => `
+    <article class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 flex flex-col justify-between hover:border-tapis-gold transition">
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-tapis-navy text-tapis-gold">${book.year}</span>
+          <span class="text-xs text-slate-500 font-medium">${book.publisher}</span>
+        </div>
+        <h3 class="font-display font-bold text-base text-tapis-navy">Buku Himpunan Peraturan HKPD — ${book.quarter}</h3>
+        <p class="text-xs sm:text-sm text-tapis-slate mt-2 leading-relaxed">${book.desc}</p>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-200/80 flex items-center justify-between">
+        <span class="text-xs font-mono text-slate-500">Format: PDF</span>
+        <a href="${book.driveUrl}" target="_blank" rel="noopener noreferrer" class="touch-target px-3.5 py-2 rounded-xl bg-tapis-blue hover:bg-blue-800 text-white font-semibold text-xs inline-flex items-center gap-1.5 transition">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i> Unduh Buku
+        </a>
+      </div>
+    </article>
+  `).join('');
+  lucide.createIcons();
+}
+
+function renderSaktiModules() {
+  const grid = document.getElementById('sakti-modules-grid');
+  const filtered = SAKTI_MODULES.filter(m => saktiModuleFilter === 'all' || m.module === saktiModuleFilter);
+  grid.innerHTML = filtered.map(mod => `
+    <article class="bg-white rounded-2xl p-6 border border-slate-200 shadow-card space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="font-mono text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-lg bg-tapis-navy text-tapis-gold">
+          Modul ${mod.module}
+        </span>
+        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-blue-50 text-tapis-blue border border-blue-200">
+          ${mod.badge}
+        </span>
+      </div>
+
+      <div>
+        <h2 class="font-display font-bold text-xl text-tapis-navy">${mod.title}</h2>
+        <p class="text-sm text-tapis-slate mt-1.5 leading-relaxed">${mod.desc}</p>
+      </div>
+
+      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80">
+        <p class="text-xs font-bold uppercase tracking-wider text-tapis-navy mb-2.5">Ruang Lingkup &amp; Aktivitas Utama:</p>
+        <ul class="space-y-2 text-sm text-tapis-ink">
+          ${mod.scopes.map(s => `
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+              <span>${s}</span>
+            </li>
+          `).join('')}
+        </ul>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-end gap-2.5 pt-1">
+        <a href="${mod.downloadUrl}" target="_blank" rel="noopener noreferrer" class="touch-target px-4 py-2.5 rounded-xl bg-tapis-blue hover:bg-blue-800 text-white font-semibold text-xs sm:text-sm inline-flex items-center gap-2 transition">
+          <i data-lucide="file-down" class="w-4 h-4"></i>
+          <span>Unduh Buku Juknis ${mod.module}</span>
+        </a>
+      </div>
+    </article>
+  `).join('');
+  lucide.createIcons();
+}
+
+function filterSaktiModules(mod) {
+  saktiModuleFilter = mod;
+  document.querySelectorAll('.sakti-filter-btn').forEach(btn => {
+    const active = btn.getAttribute('data-sakti-filter') === mod;
+    btn.className = active
+      ? 'sakti-filter-btn w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-tapis-blue text-white touch-target flex items-center justify-between'
+      : 'sakti-filter-btn w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-tapis-slate hover:bg-slate-100 touch-target';
+  });
+  renderSaktiModules();
+}
+
+function renderAkademiList() {
+  const grid = document.getElementById('akademi-list-grid');
+  if (!grid) return;
+
+  const filtered = AKADEMI_ITEMS.filter(item => akademiPathFilter === 'all' || item.path === akademiPathFilter);
+
+  grid.innerHTML = filtered.map(item => {
+    const rawDrives = Array.isArray(item.driveLinks) && item.driveLinks.length > 0
+      ? item.driveLinks
+      : (item.driveUrl && item.driveUrl.trim() ? [{ label: 'Buka Slide', url: item.driveUrl.trim() }] : []);
+
+    const validDrives = rawDrives.filter(link => link && link.url && link.url.trim());
+    const hasYoutube = Boolean(item.youtubeUrl && item.youtubeUrl.trim());
+
+    const driveButtonsHtml = validDrives.length > 0
+      ? validDrives.map(link => `
+          <a href="${link.url.trim()}" target="_blank" rel="noopener noreferrer" class="touch-target px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-tapis-blue text-tapis-navy hover:text-white font-semibold text-xs inline-flex items-center gap-1 transition" aria-label="${link.label || 'Buka Slide'} ${item.title}">
+            <span>${link.label || 'Buka Slide'}</span>
+            <i data-lucide="external-link" class="w-3 h-3"></i>
+          </a>
+        `).join('')
+      : `
+          <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-400 font-semibold text-xs inline-flex items-center gap-1 opacity-60 cursor-not-allowed" aria-disabled="true">
+            <span>Buka Slide</span>
+          </span>
+        `;
+
+    return `
+      <article class="bg-white rounded-2xl p-5 border border-slate-200 shadow-card hover:shadow-card-hover transition flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-amber-50 text-amber-900 border border-amber-200">${item.year}</span>
+            <span class="text-[11px] font-semibold text-tapis-blue bg-blue-50 px-2.5 py-0.5 rounded-full">${item.source}</span>
+          </div>
+          <h3 class="font-display font-bold text-base text-tapis-navy leading-snug">${item.title}</h3>
+          <p class="text-xs sm:text-sm text-tapis-slate mt-2 leading-relaxed">${item.desc}</p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+          <span class="text-[11px] font-medium text-slate-500">${item.path}</span>
+          <div class="flex flex-wrap items-center gap-1.5">
+            ${driveButtonsHtml}
+            ${hasYoutube ? `
+              <a href="${item.youtubeUrl.trim()}" target="_blank" rel="noopener noreferrer" class="touch-target px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-tapis-maroon text-tapis-maroon hover:text-white border border-rose-200 font-semibold text-xs inline-flex items-center gap-1 transition" aria-label="Tonton Video YouTube ${item.title}">
+                <i data-lucide="play-circle" class="w-3.5 h-3.5"></i>
+                <span>Video YT</span>
+              </a>
+            ` : ''}
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+  lucide.createIcons();
+}
+
+function filterAkademi(path) {
+  akademiPathFilter = path;
+  document.querySelectorAll('.akademi-filter-btn').forEach(btn => {
+    const active = btn.getAttribute('data-akademi-filter') === path;
+    btn.className = active
+      ? 'akademi-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-tapis-blue text-white touch-target'
+      : 'akademi-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-tapis-slate border border-slate-200 touch-target';
+  });
+  renderAkademiList();
+}
+
+function renderJournalSimulation() {
+  const key = document.getElementById('journal-case-select').value;
+  const data = JOURNAL_CASES[key];
+  const box = document.getElementById('journal-simulation-output');
+  box.innerHTML = `
+    <div class="flex items-start justify-between gap-2 border-b border-slate-700 pb-3">
+      <div>
+        <span class="text-[11px] font-mono text-tapis-gold uppercase">${data.ref}</span>
+        <h3 class="font-display font-bold text-base text-white mt-0.5">${data.title}</h3>
+      </div>
+    </div>
+
+    <div class="space-y-2.5 font-mono text-xs sm:text-sm">
+      <div class="bg-slate-800/90 p-3 rounded-xl border border-slate-700 flex items-start gap-3">
+        <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold text-xs shrink-0">DEBIT</span>
+        <div>
+          <span class="text-tapis-gold font-bold">${data.debitCode}</span>
+          <span class="block text-slate-200 text-xs mt-0.5">${data.debitName}</span>
+        </div>
+      </div>
+
+      <div class="bg-slate-800/90 p-3 rounded-xl border border-slate-700 flex items-start gap-3 sm:ml-6">
+        <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold text-xs shrink-0">KREDIT</span>
+        <div>
+          <span class="text-tapis-gold font-bold">${data.creditCode}</span>
+          <span class="block text-slate-200 text-xs mt-0.5">${data.creditName}</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="text-xs text-slate-300 leading-relaxed bg-slate-800/60 p-3 rounded-xl border border-slate-700/80">
+      ${data.note}
+    </p>
+
+    <button type="button" onclick="copyCurrentJournal()" class="touch-target w-full px-4 py-2.5 rounded-xl bg-tapis-gold hover:bg-amber-500 text-tapis-navy font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+      <i data-lucide="copy" class="w-4 h-4"></i>
+      <span>Salin Format Jurnal ke Clipboard</span>
+    </button>
+  `;
+  lucide.createIcons();
+}
+
+function copyCurrentJournal() {
+  const key = document.getElementById('journal-case-select').value;
+  copyText(JOURNAL_CASES[key].copyText, 'Format jurnal akrual berhasil disalin!');
+}
+
+function renderBasTable() {
+  const q = (document.getElementById('bas-search-input')?.value || '').toLowerCase().trim();
+  const tbody = document.getElementById('bas-table-body');
+  const filtered = BAS_ACCOUNTS.filter(acc => !q || acc.code.includes(q) || acc.name.toLowerCase().includes(q) || acc.note.toLowerCase().includes(q));
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="3" class="py-6 px-4 text-center text-slate-500">Kode akun tidak ditemukan.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = filtered.map(acc => `
+    <tr class="hover:bg-slate-50">
+      <td class="py-3 px-3.5 font-mono font-bold text-tapis-blue whitespace-nowrap">${acc.code}</td>
+      <td class="py-3 px-3.5">
+        <span class="font-semibold text-tapis-navy block text-xs sm:text-sm">${acc.name}</span>
+        <span class="text-xs text-slate-500 block mt-0.5">${acc.note}</span>
+      </td>
+      <td class="py-3 px-3.5 text-right">
+        <button type="button" onclick="copyText('${acc.code} - ${acc.name}', 'Kode akun ${acc.code} disalin')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-tapis-blue text-tapis-navy hover:text-white text-xs font-semibold transition min-h-[36px]">
+          Salin
+        </button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function getSavedChecklistState() {
+  try {
+    const raw = localStorage.getItem('dialek_lampung_closing_checklist');
+    return raw ? JSON.parse(raw) : {};
+  } catch (e) {
+    return {};
   }
 }
 
-function showToast(message) {
-  const container = document.getElementById('toast-container');
-  if (!container) return;
-  const toast = document.createElement('div');
-  toast.className = 'pointer-events-auto bg-tapis-navy text-white border-l-4 border-tapis-gold px-4 py-3 rounded-xl shadow-xl text-xs sm:text-sm font-medium flex items-center gap-2.5 animate-fade-scale max-w-sm';
-  toast.innerHTML = `
-    <i data-lucide="check-circle" class="w-4 h-4 text-tapis-gold shrink-0"></i>
-    <span>${message}</span>
-  `;
-  container.appendChild(toast);
-  if (typeof lucide !== 'undefined') lucide.createIcons();
-  setTimeout(() => {
-    toast.style.opacity = '0';
-    toast.style.transition = 'opacity 0.25s ease';
-    setTimeout(() => toast.remove(), 260);
-  }, 3200);
+function saveChecklistState(state) {
+  try {
+    localStorage.setItem('dialek_lampung_closing_checklist', JSON.stringify(state));
+  } catch (e) {
+    // Ignore storage errors in sandboxed iframes
+  }
+}
+
+function renderClosingChecklist() {
+  const state = getSavedChecklistState();
+  const container = document.getElementById('closing-checklist-items');
+  let completedCount = 0;
+
+  container.innerHTML = CHECKLIST_STEPS.map((step, i) => {
+    const isChecked = !!state[step.id];
+    if (isChecked) completedCount++;
+    return `
+      <label class="flex items-start gap-3.5 p-4 rounded-2xl border ${isChecked ? 'bg-emerald-50/60 border-emerald-300' : 'bg-white border-slate-200 hover:border-tapis-blue'} cursor-pointer transition">
+        <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleChecklistStep('${step.id}')" class="mt-1 w-5 h-5 rounded accent-tapis-blue cursor-pointer shrink-0" />
+        <div class="flex-grow">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-slate-100 text-tapis-navy">Tahap ${i + 1}</span>
+            <span class="text-xs font-bold text-tapis-blue">${step.module}</span>
+          </div>
+          <span class="font-display font-bold text-sm sm:text-base ${isChecked ? 'line-through text-slate-500' : 'text-tapis-navy'} block">${step.title}</span>
+          <span class="text-xs text-tapis-slate block mt-1">${step.desc}</span>
+        </div>
+      </label>
+    `;
+  }).join('');
+
+  const pct = Math.round((completedCount / CHECKLIST_STEPS.length) * 100);
+  document.getElementById('checklist-progress-text').textContent = `${completedCount} / ${CHECKLIST_STEPS.length} Tahap (${pct}%)`;
+  document.getElementById('checklist-progress-fill').style.width = `${pct}%`;
+  document.getElementById('checklist-progressbar').setAttribute('aria-valuenow', pct);
+}
+
+function toggleChecklistStep(stepId) {
+  const state = getSavedChecklistState();
+  state[stepId] = !state[stepId];
+  saveChecklistState(state);
+  renderClosingChecklist();
+}
+
+function resetClosingChecklist() {
+  saveChecklistState({});
+  renderClosingChecklist();
+  showToast('Checklist tutup buku berhasil diatur ulang.');
+}
+
+function renderKajianCards() {
+  const grid = document.getElementById('kajian-cards-grid');
+  if (!grid) return;
+
+  grid.innerHTML = KAJIAN_CARDS.map(item => {
+    const doc = DOCUMENTS_DB[item.docId] || {};
+    const pdfUrl = (item.driveUrl && item.driveUrl.trim()) || (doc.driveUrl && doc.driveUrl.trim()) || '#';
+    const hasCover = typeof item.coverUrl === 'string' && /^https?:\/\//i.test(item.coverUrl.trim());
+
+    const coverMarkup = hasCover
+      ? `<img src="${item.coverUrl.trim()}" alt="Sampul ${item.title}" loading="lazy" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" /><div class="hidden w-full h-full flex items-center justify-center bg-tapis-navy text-tapis-gold font-display font-bold text-sm px-4 text-center">${item.title}</div>`
+      : `<div class="w-full h-full flex items-center justify-center bg-tapis-navy text-tapis-gold font-display font-bold text-sm px-4 text-center">${item.title}</div>`;
+
+    return `
+      <article class="bg-white rounded-2xl p-5 border border-slate-200 shadow-card hover:shadow-card-hover transition flex flex-col justify-between gap-4">
+        <div class="space-y-3">
+          <div class="aspect-[3/4] w-full max-w-xs mx-auto rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
+            ${coverMarkup}
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-rose-50 text-tapis-maroon border border-rose-200">${item.badge}</span>
+          </div>
+
+          <h3 class="font-display font-bold text-lg text-tapis-navy leading-snug">${item.title}</h3>
+          <p class="text-sm text-tapis-slate leading-relaxed">${item.desc}</p>
+        </div>
+
+        <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-end gap-2">
+          <button type="button" onclick="openDocPreview('${item.docId}')" class="touch-target px-4 py-2 rounded-xl bg-tapis-blue hover:bg-blue-800 text-white font-semibold text-xs transition inline-flex items-center gap-1.5">
+            <i data-lucide="eye" class="w-3.5 h-3.5"></i> Pratinjau Ringkasan
+          </button>
+          <a href="${pdfUrl}" target="_blank" rel="noopener noreferrer" class="touch-target px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-100 text-tapis-navy font-semibold text-xs transition inline-flex items-center gap-1.5">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> Unduh PDF
+          </a>
+        </div>
+      </article>
+    `;
+  }).join('');
+  lucide.createIcons();
+}
+
+function renderRpidList() {
+  const q = (document.getElementById('rpid-search-input')?.value || '').toLowerCase().trim();
+  const quarter = document.getElementById('rpid-quarter-filter')?.value || 'all';
+  const grid = document.getElementById('rpid-reports-grid');
+
+  const filtered = RPID_REPORTS_2025.filter(rep => {
+    const matchQ = !q || rep.title.toLowerCase().includes(q) || rep.date.toLowerCase().includes(q);
+    const matchQuarter = quarter === 'all' || rep.quarter === quarter;
+    return matchQ && matchQuarter;
+  });
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center border border-slate-200 text-tapis-slate">Tidak ditemukan laporan RPID yang sesuai dengan filter pencarian.</div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(rep => {
+    const isSpecial = rep.tag === 'Edisi Khusus';
+    return `
+      <article class="bg-white rounded-2xl p-5 border ${isSpecial ? 'border-tapis-gold bg-amber-50/20' : 'border-slate-200'} shadow-card flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <span class="font-mono text-xs font-semibold text-tapis-slate">${rep.date}</span>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${isSpecial ? 'bg-amber-100 text-amber-900' : 'bg-slate-100 text-slate-700'}">${rep.tag}</span>
+          </div>
+          <h3 class="font-display font-bold text-sm sm:text-base text-tapis-navy leading-snug">${rep.title}</h3>
+        </div>
+        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+          <span class="text-xs text-slate-500">Kanwil DJPb Lampung</span>
+          <a href="${rep.driveUrl}" target="_blank" rel="noopener noreferrer" class="touch-target px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-tapis-blue text-tapis-blue hover:text-white font-semibold text-xs inline-flex items-center gap-1 transition">
+            <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Baca PDF
+          </a>
+        </div>
+      </article>
+    `;
+  }).join('');
+  lucide.createIcons();
+}
+
+function renderFaqAccordion() {
+  const q = (document.getElementById('faq-search-input')?.value || '').toLowerCase().trim();
+  const container = document.getElementById('faq-accordion-list');
+  const filtered = FAQ_ITEMS.filter(item => !q || item.question.toLowerCase().includes(q) || item.answer.toLowerCase().includes(q) || item.tag.toLowerCase().includes(q));
+
+  if (filtered.length === 0) {
+    container.innerHTML = `<div class="bg-white rounded-2xl p-6 border border-slate-200 text-sm text-tapis-slate">Pertanyaan tidak ditemukan. Gunakan formulir <strong>Generator Draf Tiket HAI Kemenkeu</strong> di samping untuk mengajukan pertanyaan ke tim pembina.</div>`;
+    return;
+  }
+
+  container.innerHTML = filtered.map((item, idx) => `
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-card overflow-hidden">
+      <button type="button" onclick="toggleFaqItem('${item.id}')" aria-expanded="${idx === 0 ? 'true' : 'false'}" aria-controls="body-${item.id}" class="w-full text-left p-5 flex items-start justify-between gap-4 hover:bg-slate-50 transition touch-target">
+        <div>
+          <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-tapis-blue bg-blue-50 px-2.5 py-0.5 rounded mb-1.5">${item.tag}</span>
+          <h3 class="font-display font-bold text-base text-tapis-navy leading-snug">${item.question}</h3>
+        </div>
+        <i data-lucide="chevron-down" id="icon-${item.id}" class="w-5 h-5 text-slate-400 shrink-0 mt-1 transition-transform ${idx === 0 ? 'rotate-180' : ''}"></i>
+      </button>
+
+      <div id="body-${item.id}" class="${idx === 0 ? '' : 'hidden'} px-5 pb-5 pt-1 border-t border-slate-100 space-y-3 text-sm text-tapis-slate leading-relaxed">
+        <p>${item.answer}</p>
+        ${item.journalSnippet ? `
+          <div class="bg-tapis-navy text-amber-300 font-mono text-xs p-3.5 rounded-xl flex items-center justify-between gap-3">
+            <pre class="whitespace-pre-wrap">${item.journalSnippet}</pre>
+            <button type="button" onclick="copyText(\`${item.journalSnippet}\`, 'Jurnal koreksi berhasil disalin')" class="px-3 py-1.5 rounded-lg bg-tapis-gold text-tapis-navy font-sans font-bold text-xs shrink-0">
+              Salin Jurnal
+            </button>
+          </div>
+        ` : ''}
+        ${item.externalLink ? `
+          <div>
+            <a href="${item.externalLink.url}" target="_blank" rel="noopener noreferrer" class="touch-target inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-tapis-blue text-white font-semibold text-xs hover:bg-blue-800 transition">
+              <span>${item.externalLink.label}</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        ` : ''}
+        ${item.actionTab ? `
+          <div>
+            <button type="button" onclick="navigateTo('${item.actionTab.pillar}', '${item.actionTab.subtab}')" class="touch-target inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-700 text-white font-semibold text-xs hover:bg-emerald-800 transition">
+              <i data-lucide="check-square" class="w-3.5 h-3.5"></i>
+              <span>${item.actionTab.label}</span>
+            </button>
+          </div>
+        ` : ''}
+      </div>
+    </div>
+  `).join('');
+  lucide.createIcons();
+}
+
+function toggleFaqItem(id) {
+  const body = document.getElementById(`body-${id}`);
+  const icon = document.getElementById(`icon-${id}`);
+  const btn = body.previousElementSibling;
+  const isHidden = body.classList.contains('hidden');
+  body.classList.toggle('hidden', !isHidden);
+  icon.classList.toggle('rotate-180', isHidden);
+  btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+}
+
+// --------------------------------------------------------------------------
+// 4. INTERACTIVE TOOLS: HAI TICKET GENERATOR, SURVEY, SLIDE-OVER & SEARCH
+// --------------------------------------------------------------------------
+function generateHaiTicket() {
+  const satker = document.getElementById('hai-satker').value.trim() || '[Kode Satker 6 Digit]';
+  const modul = document.getElementById('hai-modul').value;
+  const operator = document.getElementById('hai-operator').value.trim() || '[Nama & NIP Operator]';
+  const kendala = document.getElementById('hai-kendala').value.trim() || '[Uraian Kendala / Pesan Error]';
+
+  const draft = `Yth. Tim Layanan HAI Kemenkeu / Bidang PAPK Kanwil DJPb Lampung,\n\nMohon bantuan penyelesaian kendala operasional dengan rincian berikut:\n• Kode Satker : ${satker}\n• Nama / NIP  : ${operator}\n• Modul SAKTI : ${modul}\n• Uraian      : ${kendala}\n\nTerima kasih atas bantuan dan pendampingannya.`;
+
+  const previewBox = document.getElementById('hai-ticket-preview');
+  previewBox.textContent = draft;
+  previewBox.classList.remove('hidden');
+
+  copyText(draft, 'Draf tiket HAI Kemenkeu dibuat dan disalin ke clipboard!');
+}
+
+function setSurveyRating(stars) {
+  surveyRating = stars;
+  document.querySelectorAll('.star-btn').forEach(btn => {
+    const val = parseInt(btn.getAttribute('data-star'), 10);
+    if (val <= stars) {
+      btn.className = 'star-btn touch-target p-2 rounded-lg border border-tapis-gold bg-amber-50 text-tapis-gold transition';
+    } else {
+      btn.className = 'star-btn touch-target p-2 rounded-lg border border-slate-200 hover:border-tapis-gold text-slate-400 transition';
+    }
+  });
+}
+
+function submitFeedbackForm() {
+  const msg = document.getElementById('feedback-message').value.trim();
+  if (!surveyRating && !msg) {
+    showToast('Silakan pilih rating bintang atau tulis saran Anda terlebih dahulu.');
+    return;
+  }
+  document.getElementById('feedback-message').value = '';
+  setSurveyRating(0);
+  showToast('Terima kasih! Umpan balik Anda untuk DIALEK Lampung telah tercatat.');
 }
 
 function openDocPreview(docId) {
   const doc = DOCUMENTS_DB[docId];
-  const backdrop = document.getElementById('doc-preview-backdrop');
-  if (!doc || !backdrop) return;
+  if (!doc) return;
 
   const content = document.getElementById('drawer-doc-content');
   const footer = document.getElementById('drawer-doc-footer');
@@ -831,7 +1865,11 @@ function openDocPreview(docId) {
         <span class="font-mono text-xs font-bold px-3 py-1 rounded-lg bg-slate-100 text-tapis-navy">${doc.category}</span>
         ${getStatusBadgeHtml(doc.status, doc.statusTone)}
       </div>
-      <h2 id="drawer-doc-title" class="font-display font-extrabold text-xl sm:text-2xl text-tapis-navy leading-snug">${doc.title}</h2>
+
+      <h2 id="drawer-doc-title" class="font-display font-extrabold text-xl sm:text-2xl text-tapis-navy leading-snug">
+        ${doc.title}
+      </h2>
+
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200 text-xs">
         <div>
           <span class="text-slate-500 block">Nomor / Identitas Dokumen</span>
@@ -842,10 +1880,12 @@ function openDocPreview(docId) {
           <span class="font-semibold text-tapis-navy text-sm mt-0.5 block">${doc.year} • ${doc.issuer}</span>
         </div>
       </div>
+
       <div class="space-y-2">
         <h3 class="font-display font-bold text-sm uppercase tracking-wider text-tapis-navy">Ringkasan Eksekutif</h3>
         <p class="text-sm text-tapis-slate leading-relaxed">${doc.summary}</p>
       </div>
+
       <div class="space-y-2.5 bg-amber-50/50 border border-amber-200/80 rounded-2xl p-4">
         <h3 class="font-display font-bold text-sm text-tapis-navy flex items-center gap-2">
           <i data-lucide="bookmark-check" class="w-4 h-4 text-tapis-gold"></i>
@@ -874,19 +1914,17 @@ function openDocPreview(docId) {
     </a>
   `;
 
-  backdrop.classList.remove('hidden');
-  if (typeof lucide !== 'undefined') lucide.createIcons();
+  document.getElementById('doc-preview-backdrop').classList.remove('hidden');
+  lucide.createIcons();
 }
 
 function closeDocPreview() {
-  const backdrop = document.getElementById('doc-preview-backdrop');
-  if (backdrop) backdrop.classList.add('hidden');
+  document.getElementById('doc-preview-backdrop').classList.add('hidden');
 }
 
 function openCommandSearch(initialQuery = '') {
   const modal = document.getElementById('command-search-modal');
   const input = document.getElementById('cmd-search-input');
-  if (!modal || !input) return;
   modal.classList.remove('hidden');
   input.value = initialQuery;
   input.focus();
@@ -894,14 +1932,22 @@ function openCommandSearch(initialQuery = '') {
 }
 
 function closeCommandSearch() {
-  const modal = document.getElementById('command-search-modal');
-  if (modal) modal.classList.add('hidden');
+  document.getElementById('command-search-modal').classList.add('hidden');
+}
+
+function handleHeroSearch(e) {
+  e.preventDefault();
+  const val = document.getElementById('hero-search-input').value.trim();
+  openCommandSearch(val);
+}
+
+function quickSearchKeyword(keyword) {
+  openCommandSearch(keyword);
 }
 
 function runGlobalSearch(rawQuery) {
   const q = (rawQuery || '').toLowerCase().trim();
   const resultsBox = document.getElementById('cmd-search-results');
-  if (!resultsBox) return;
 
   const docItems = Object.values(DOCUMENTS_DB).map(d => ({
     type: d.category,
@@ -914,7 +1960,7 @@ function runGlobalSearch(rawQuery) {
     type: 'FAQ Konsultasi',
     title: f.question,
     subtitle: f.tag,
-    action: () => { closeCommandSearch(); if (typeof navigateTo === 'function') navigateTo('konsultasi'); }
+    action: () => { closeCommandSearch(); navigateTo('konsultasi'); }
   }));
 
   const rpidEntries = RPID_REPORTS_2025.map(r => ({
@@ -948,31 +1994,338 @@ function runGlobalSearch(rawQuery) {
   resultsBox.querySelectorAll('.cmd-result-row').forEach((btn, idx) => {
     btn.addEventListener('click', matches[idx].action);
   });
-  if (typeof lucide !== 'undefined') lucide.createIcons();
+  lucide.createIcons();
 }
 
-function bindCommonModals() {
-  document.addEventListener('keydown', (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-      e.preventDefault();
-      openCommandSearch();
-    } else if (e.key === 'Escape') {
-      closeCommandSearch();
-      closeDocPreview();
-    }
+// --------------------------------------------------------------------------
+// 5. ACCESSIBILITY CONTROLS & SAFE CLIPBOARD / TOAST UTILITIES
+// --------------------------------------------------------------------------
+function setFontScale(px) {
+  document.documentElement.style.setProperty('--font-scale', `${px}px`);
+  ['sm', 'md', 'lg'].forEach(size => {
+    const btn = document.getElementById(`btn-font-${size}`);
+    const isMatch = (size === 'sm' && px === 14) || (size === 'md' && px === 16) || (size === 'lg' && px === 18);
+    btn.className = isMatch
+      ? 'px-2 py-1 rounded text-xs font-bold bg-tapis-blue text-white transition min-h-[32px] min-w-[32px]'
+      : 'px-2 py-1 rounded text-xs font-semibold hover:bg-slate-700 text-slate-300 transition min-h-[32px] min-w-[32px]';
   });
+}
 
-  const docBackdrop = document.getElementById('doc-preview-backdrop');
-  if (docBackdrop) {
-    docBackdrop.addEventListener('click', (e) => {
-      if (e.target.id === 'doc-preview-backdrop') closeDocPreview();
-    });
-  }
+function toggleHighContrast() {
+  const html = document.documentElement;
+  const btn = document.getElementById('btn-contrast');
+  const active = html.classList.toggle('high-contrast');
+  btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+  showToast(active ? 'Mode Kontras Tinggi diaktifkan.' : 'Mode warna standar dipulihkan.');
+}
 
-  const cmdModal = document.getElementById('command-search-modal');
-  if (cmdModal) {
-    cmdModal.addEventListener('click', (e) => {
-      if (e.target.id === 'command-search-modal') closeCommandSearch();
-    });
+function copyText(text, successMessage = 'Teks berhasil disalin') {
+  try {
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    textarea.select();
+    document.execCommand('copy');
+    document.body.removeChild(textarea);
+    showToast(successMessage);
+  } catch (err) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast(successMessage));
+    }
   }
 }
+
+function showToast(message) {
+  const container = document.getElementById('toast-container');
+  const toast = document.createElement('div');
+  toast.className = 'pointer-events-auto bg-tapis-navy text-white border-l-4 border-tapis-gold px-4 py-3 rounded-xl shadow-xl text-xs sm:text-sm font-medium flex items-center gap-2.5 animate-fade-scale max-w-sm';
+  toast.innerHTML = `
+    <i data-lucide="check-circle" class="w-4 h-4 text-tapis-gold shrink-0"></i>
+    <span>${message}</span>
+  `;
+  container.appendChild(toast);
+  lucide.createIcons();
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transition = 'opacity 0.25s ease';
+    setTimeout(() => toast.remove(), 260);
+  }, 3200);
+}
+
+// --------------------------------------------------------------------------
+// 6. LAINNYA ACCORDIONS & DYNAMIC GRIDS
+// --------------------------------------------------------------------------
+const LAINNYA_KEYS = [
+  'pengumuman',
+  'mou',
+  'pembinaan-apk',
+  'kebijakan-pemda',
+  'lkpd-pemda',
+  'visitor-counter'
+];
+
+function toggleLainnyaItem(key) {
+  const panel = document.getElementById(`panel-lainnya-${key}`);
+  const icon = document.getElementById(`icon-lainnya-${key}`);
+  if (!panel) return;
+  const btn = panel.previousElementSibling;
+  const isHidden = panel.classList.contains('hidden');
+
+  panel.classList.toggle('hidden', !isHidden);
+  if (icon) {
+    icon.classList.toggle('rotate-180', isHidden);
+  }
+  if (btn) {
+    btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+  }
+  lucide.createIcons();
+}
+
+function renderMouPemdaGrid() {
+  const grid = document.getElementById('mou-pemda-grid');
+  if (!grid) return;
+
+  grid.innerHTML = MOU_PEMDA_LIST.map((item, idx) => {
+    const resumeHref = item.resumeUrl && item.resumeUrl.trim() ? item.resumeUrl.trim() : '';
+    const profilHref = item.profilUrl && !item.profilUrl.startsWith('URL_ASLI_') ? item.profilUrl.trim() : '';
+    const monitoringHref = item.monitoringUrl && !item.monitoringUrl.startsWith('URL_ASLI_') ? item.monitoringUrl.trim() : '';
+
+    const linkClass = 'inline-flex items-center gap-1 text-xs font-semibold text-tapis-blue hover:text-tapis-maroon hover:underline underline-offset-2';
+    const disabledClass = 'inline-flex items-center gap-1 text-xs font-medium text-slate-400 cursor-not-allowed';
+
+    return `
+      <article class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm hover:shadow-md hover:border-tapis-gold transition flex flex-col justify-between gap-3">
+        <div class="flex flex-col items-center text-center gap-2.5">
+          <div class="w-16 h-16 rounded-xl bg-slate-50 border border-slate-200/80 p-2 flex items-center justify-center overflow-hidden">
+            <img
+              src="${item.logo}"
+              alt="Logo ${item.name}"
+              loading="lazy"
+              class="max-w-full max-h-full object-contain"
+              onerror="this.onerror=null; this.src='https://dialekpapklampung.github.io/dialek-lampung-blok/Lampung.png';"
+            />
+          </div>
+          <h3 class="font-display font-bold text-xs sm:text-sm text-tapis-navy leading-snug">
+            ${item.name}
+          </h3>
+        </div>
+
+        <div class="pt-2.5 border-t border-slate-100 flex flex-col items-center gap-1.5 text-center">
+          ${resumeHref
+            ? `<a href="${resumeHref}" target="_blank" rel="noopener noreferrer" class="${linkClass}">Resume Nota Kesepakatan <i data-lucide="external-link" class="w-3 h-3"></i></a>`
+            : `<span class="${disabledClass}" aria-disabled="true">Resume Nota Kesepakatan</span>`
+          }
+          ${profilHref
+            ? `<a href="${profilHref}" target="_blank" rel="noopener noreferrer" class="${linkClass}">Profil Pemda <i data-lucide="external-link" class="w-3 h-3"></i></a>`
+            : `<span class="${disabledClass}" aria-disabled="true">Profil Pemda</span>`
+          }
+          ${monitoringHref
+            ? `<a href="${monitoringHref}" target="_blank" rel="noopener noreferrer" class="${linkClass}">Monitoring <i data-lucide="external-link" class="w-3 h-3"></i></a>`
+            : `<span class="${disabledClass}" aria-disabled="true">Monitoring</span>`
+          }
+        </div>
+      </article>
+    `;
+  }).join('');
+
+  lucide.createIcons();
+}
+
+function renderPembinaanApkGrid() {
+  const grid = document.getElementById('pembinaan-apk-grid');
+  const countEl = document.getElementById('pembinaan-apk-count');
+  if (!grid) return;
+
+  if (countEl) {
+    countEl.textContent = `${MATERI_PEMBINAAN_APK_LIST.length} Materi`;
+  }
+
+  grid.innerHTML = MATERI_PEMBINAAN_APK_LIST.map((item, idx) => {
+    const hasUrl = Boolean(item.url && item.url.trim());
+    return `
+      <article class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs transition hover:-translate-y-0.5 hover:border-[#C88A1E]/70 hover:shadow-md">
+        <div>
+          <div class="mb-2.5 flex items-center justify-between gap-2">
+            <span class="inline-flex items-center rounded-md bg-[#0F2342] px-2.5 py-0.5 text-xs font-semibold text-[#F3C669]">
+              ${item.seri || `Materi #${idx + 1}`}
+            </span>
+            <span class="text-[11px] font-medium text-slate-400">Dit. APK</span>
+          </div>
+          <h4 class="text-sm font-bold leading-snug text-[#0F2342]">
+            ${item.judul}
+          </h4>
+          ${item.ringkasan ? `<p class="mt-1.5 text-xs leading-relaxed text-slate-600">${item.ringkasan}</p>` : ''}
+        </div>
+
+        <div class="mt-4 border-t border-slate-100 pt-3">
+          ${hasUrl
+            ? `<a href="${item.url.trim()}" target="_blank" rel="noopener noreferrer" class="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#0F2342] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#1B3A6B]">
+                <span>Buka Materi</span>
+                <i data-lucide="external-link" class="h-3.5 w-3.5 text-[#F3C669]"></i>
+              </a>`
+            : `<span class="inline-flex w-full cursor-not-allowed items-center justify-center gap-1.5 rounded-xl bg-slate-100 px-3.5 py-2 text-xs font-semibold text-slate-400">
+                <span>Tautan Belum Tersedia</span>
+              </span>`
+          }
+        </div>
+      </article>
+    `;
+  }).join('');
+
+  lucide.createIcons();
+}
+
+function renderKebijakanPemdaGrid() {
+  const grid = document.getElementById('kebijakan-pemda-grid');
+  if (!grid) return;
+
+  grid.innerHTML = KEBIJAKAN_PEMDA_LIST.map(item => {
+    const hasLink = Boolean(item.driveUrl && item.driveUrl.trim());
+    const cardClasses =
+      'group flex flex-col items-center text-center rounded-xl border border-slate-200 bg-white p-3.5 shadow-2xs transition hover:border-tapis-gold hover:shadow-md';
+
+    const innerContent = `
+      <div class="w-16 h-16 mb-2.5 flex items-center justify-center rounded-lg bg-slate-50 p-1.5 overflow-hidden">
+        <img
+          src="${item.logo}"
+          alt="Logo ${item.name}"
+          loading="lazy"
+          onerror="if (this.src !== '${LOGO_KEBIJAKAN_FALLBACK}') { this.src = '${LOGO_KEBIJAKAN_FALLBACK}'; } else { this.style.display = 'none'; }"
+          class="max-h-full max-w-full object-contain"
+        />
+      </div>
+      <span class="text-xs font-bold leading-snug text-tapis-navy group-hover:text-tapis-blue transition">
+        ${item.name}
+      </span>
+      <span class="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold ${hasLink ? 'text-tapis-blue' : 'text-slate-400'}">
+        ${hasLink ? 'Buka Dokumen <i data-lucide="external-link" class="w-3 h-3"></i>' : 'Segera Hadir'}
+      </span>
+    `;
+
+    if (hasLink) {
+      return `
+        <a
+          href="${item.driveUrl.trim()}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="${cardClasses}"
+          title="Buka Kebijakan Akuntansi ${item.name}"
+        >
+          ${innerContent}
+        </a>
+      `;
+    }
+
+    return `
+      <div class="${cardClasses} opacity-80 cursor-default" aria-disabled="true">
+        ${innerContent}
+      </div>
+    `;
+  }).join('');
+
+  lucide.createIcons();
+}
+
+function renderLkpdPemdaGrid() {
+  const grid = document.getElementById('lkpd-pemda-grid');
+  const countBadge = document.getElementById('lkpd-pemda-count');
+  if (!grid) return;
+
+  if (countBadge) {
+    countBadge.textContent = `${LKPD_PEMDA_LIST.length} Pemerintah Daerah`;
+  }
+
+  grid.innerHTML = LKPD_PEMDA_LIST.map(item => {
+    const hasLink = Boolean(item.driveUrl && item.driveUrl.trim());
+    const actionHtml = hasLink
+      ? `<a
+          href="${item.driveUrl.trim()}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="touch-target inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-tapis-blue hover:bg-blue-800 text-white font-semibold text-xs shrink-0 transition"
+          aria-label="Buka file Data LKPD ${item.name}"
+        >
+          <span>Buka file</span>
+          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+        </a>`
+      : `<span
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 text-slate-400 border border-slate-200 font-semibold text-xs shrink-0 cursor-not-allowed select-none"
+          aria-disabled="true"
+          title="Tautan file belum tersedia"
+        >
+          <span>Buka file</span>
+        </span>`;
+
+    return `
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-card hover:border-tapis-gold transition flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="w-12 h-12 rounded-xl bg-slate-50 border border-slate-200 p-1.5 flex items-center justify-center shrink-0 overflow-hidden">
+            <img
+              src="${item.logo}"
+              alt="Logo ${item.name}"
+              loading="lazy"
+              onerror="if (this.src !== '${LOGO_LKPD_FALLBACK}') { this.src = '${LOGO_LKPD_FALLBACK}'; } else { this.style.display = 'none'; }"
+              class="max-w-full max-h-full object-contain"
+            />
+          </div>
+          <span class="font-display font-bold text-xs sm:text-sm text-tapis-navy truncate" title="${item.name}">
+            ${item.name}
+          </span>
+        </div>
+        ${actionHtml}
+      </div>
+    `;
+  }).join('');
+
+  lucide.createIcons();
+}
+
+// --------------------------------------------------------------------------
+// 7. KEYBOARD SHORTCUTS & INITIALIZATION
+// --------------------------------------------------------------------------
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    const modal = document.getElementById('command-search-modal');
+    if (modal.classList.contains('hidden')) {
+      openCommandSearch();
+    } else {
+      closeCommandSearch();
+    }
+  }
+  if (e.key === 'Escape') {
+    closeCommandSearch();
+    closeDocPreview();
+  }
+});
+
+document.getElementById('doc-preview-backdrop').addEventListener('click', e => {
+  if (e.target.id === 'doc-preview-backdrop') closeDocPreview();
+});
+document.getElementById('command-search-modal').addEventListener('click', e => {
+  if (e.target.id === 'command-search-modal') closeCommandSearch();
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderHomeUpdates();
+  renderSapList();
+  renderPeraturanList();
+  renderBukuHkpd();
+  renderSaktiModules();
+  renderAkademiList();
+  renderJournalSimulation();
+  renderBasTable();
+  renderClosingChecklist();
+  renderKajianCards();
+  renderRpidList();
+  renderFaqAccordion();
+  renderMouPemdaGrid();
+  renderPembinaanApkGrid();
+  renderKebijakanPemdaGrid();
+  renderLkpdPemdaGrid();
+  initVisitorCounter();
+  navigateTo('beranda');
+  lucide.createIcons();
+});
